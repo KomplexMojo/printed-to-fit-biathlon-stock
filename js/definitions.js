@@ -23,7 +23,7 @@ export const MEASUREMENTS = [
   { id: "D", name: "Crook-of-elbow reach", group: "body", unit: "mm", typical: [280, 420], limits: [200, 520],
     how: "Elbow bent 90°, rod laid along the forearm: inside of the elbow crook to the pad of the index finger's first joint (trigger position)." },
   { id: "E", name: "Shoulder pocket depth", group: "body", unit: "mm", typical: [3, 35], limits: [0, 80],
-    how: "Lay a ruler vertically across the front of the shoulder (collarbone to arm muscle); deepest gap behind it." },
+    how: "Fig. 2b. Stand relaxed, shooting arm hanging. Hold a ruler upright across the front of the shooting shoulder so it touches the collarbone and the front of the upper arm. E is the deepest gap between the ruler and your body (the hollow where the butt plate sits)." },
   // ---- Hand ----
   { id: "F", name: "Hand length", group: "hand", unit: "mm", typical: [160, 215], limits: [120, 260],
     how: "Palm flat, fingers together: wrist crease to middle fingertip." },
@@ -159,7 +159,7 @@ export const STEPS = [
   { id: "sides", title: "Eye and hand", kind: "measure", ids: ["S", "T"], figs: [["fig4-head.svg", "Head, front"]],
     intro: "These two set which way round your stock is built. Everything on the cheek and palm side follows your shooting hand." },
   { id: "body", title: "Body", kind: "measure", ids: ["A", "B", "C", "D", "E"],
-    figs: [["fig1-standing-front.svg", "Fig. 1 · Standing, front"], ["fig2a-side-arm-bent.svg", "Fig. 2 · Side view, arm bent"], ["fig2b-shoulder-pocket.svg", "Detail · Shoulder pocket"]],
+    figs: [["fig1-standing-front.svg", "Fig. 1 · Standing, front"], ["fig2a-side-arm-bent.svg", "Fig. 2a · Side view, arm bent"], ["fig2b-shoulder-pocket.svg", "Fig. 2b · Shoulder pocket depth (E)"]],
     intro: "Stand barefoot. Use your shooting arm for B to E." },
   { id: "hand", title: "Shooting hand", kind: "measure", ids: ["F", "G", "H", "J", "K", "L", "M", "N"],
     figs: [["fig3-hand.svg", "Fig. 3 · Shooting hand, palm facing you"]],

@@ -559,7 +559,7 @@
         "E": {
           "type": "object",
           "title": "E · Shoulder pocket depth",
-          "description": "Lay a ruler vertically across the front of the shoulder (collarbone to arm muscle); deepest gap behind it.",
+          "description": "Fig. 2b. Stand relaxed, shooting arm hanging. Hold a ruler upright across the front of the shooting shoulder so it touches the collarbone and the front of the upper arm. E is the deepest gap between the ruler and your body (the hollow where the butt plate sits).",
           "required": [
             "name",
             "group",
