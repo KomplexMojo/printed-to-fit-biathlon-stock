@@ -17,7 +17,7 @@ function sample() {
   const mid = (m) => (m.options ? "L" : String(Math.round((m.typical[0] + m.typical[1]) / 2)));
   for (const m of MEASUREMENTS) d.measurements[m.id] = mid(m);
   Object.assign(d.measurements, { F: "190", G: "108", H: "55", J: "85", K: "205", A: "1780", B: "330", C: "270", D: "360", AJ: "160", AG: "390", AC: "60", AD: "125", AF: "150", E: "15" });
-  Object.assign(d.rifle, { make_model: "Anschütz 1827 F Fortner", bolt_side: "R", spare_mag_count: "4", barrel_diameter_action_mm: "22", weight_kg: "3.9" });
+  Object.assign(d.rifle, { make_model: "Anschütz 1827 F Fortner", spare_mag_count: "4", barrel_diameter_action_mm: "22", weight_kg: "3.9" });
   d.consent = true; d.signed_name = "Test Athlete";
   return d;
 }
@@ -41,7 +41,7 @@ test("complete sample is ready and validates against the schema", () => {
   const doc = buildExport(d, { now: new Date("2026-11-23T12:00:00Z") });
   assert.ok(validate(doc), JSON.stringify(validate.errors, null, 2));
   assert.equal(doc.cad_parameters.handedness.value, "left");
-  assert.equal(doc.cad_parameters.bolt_side.value, "right");
+  assert.equal(doc.cad_parameters.bolt_side.value, "left");
   assert.equal(doc.cad_parameters.lop.value, Number(d.measurements.AA));
   assert.equal(doc.cad_parameters.harness_rear_position.value, -Number(d.measurements.AI));
   assert.equal(doc.cad_parameters.grip_length.value, 85);
@@ -90,10 +90,23 @@ test("cross checks flag an inconsistent hand", () => {
 });
 
 test("mag side can be chosen; missing fit letters warn", () => {
-  const d = sample(); d.rifle.mag_side = "R";
+  const d = sample(); d.measurements.T = "R";
   assert.equal(buildExport(d).cad_parameters.mag_side.value, "right");
+  assert.equal(buildExport(d).cad_parameters.bolt_side.value, "right");
   delete d.measurements.AG;
   const r = report(d);
   assert.ok(r.warnings.some((w) => /AG .*shapes your stock/.test(w.msg)));
   assert.ok(r.ready);
+});
+
+test("aiming eye follows the shooting side", () => {
+  const d = sample(); delete d.measurements.S; d.measurements.T = "R";
+  const doc = buildExport(d);
+  assert.equal(doc.measurements.S.value, "R");
+  assert.equal(doc.measurements.S.status, "derived");
+  assert.equal(doc.athlete.cross_dominant, false);
+  assert.equal(doc.cad_parameters.handedness.value, "right");
+  assert.ok(!report(d).missing.some((x) => x.key === "S"));
+  const back = draftFromExport(JSON.parse(JSON.stringify(doc)));
+  assert.equal(back.measurements.S, undefined);
 });

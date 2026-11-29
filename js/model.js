@@ -40,6 +40,7 @@ export function numericValues(draft) {
     if (raw === undefined || raw === null || raw === "") continue;
     out[m.id] = m.options ? raw : Number(raw);
   }
+  for (const m of MEASUREMENTS) if (m.derivedFrom && out[m.id] === undefined && out[m.derivedFrom] !== undefined) out[m.id] = out[m.derivedFrom];
   return out;
 }
 
@@ -62,6 +63,7 @@ export function report(draft) {
     errors.push({ where: "client", key: "email", msg: "Email address looks incomplete." });
   for (const m of MEASUREMENTS) {
     const r = checkValue(m, draft.measurements[m.id]);
+    if (m.derivedFrom) continue;
     if (r.level === "empty") { if (!draft.skipped[m.id]) missing.push({ where: "measure", key: m.id, label: `${m.id} · ${m.name}` }); }
     else if (r.level === "error") errors.push({ where: "measure", key: m.id, msg: `${m.id} · ${m.name}: ${r.msg}` });
     else if (r.level === "warn") warnings.push({ where: "measure", key: m.id, msg: `${m.id} · ${m.name}: ${r.msg}` });
@@ -105,7 +107,8 @@ export function buildExport(draft, { now = new Date(), includePhotos = true } = 
       group: m.group,
       unit: m.unit,
       value: has ? num[m.id] : null,
-      status: has ? "measured" : draft.skipped[m.id] ? "unknown" : "missing",
+      status: m.derivedFrom ? (has ? "derived" : "missing") : has ? "measured" : draft.skipped[m.id] ? "unknown" : "missing",
+      ...(m.derivedFrom ? { derived_from: m.derivedFrom } : {}),
       how_measured: m.how,
       ...(m.options ? { options: m.options } : { typical_range: m.typical, accepted_range: m.limits }),
       ...(chk.level === "warn" ? { flag: "outside_typical_range" } : {}),
@@ -167,7 +170,7 @@ export function buildExport(draft, { now = new Date(), includePhotos = true } = 
     validation: (() => { const r = report(draft); return {
       errors: r.errors.map((e) => e.msg), warnings: r.warnings.map((e) => e.msg),
       unknown: MEASUREMENTS.filter((m) => num[m.id] === undefined && draft.skipped[m.id]).map((m) => m.id),
-      missing: MEASUREMENTS.filter((m) => num[m.id] === undefined && !draft.skipped[m.id]).map((m) => m.id),
+      missing: MEASUREMENTS.filter((m) => num[m.id] === undefined && !draft.skipped[m.id] && !m.derivedFrom).map((m) => m.id),
     }; })(),
     photos,
     notes: clean(draft.notes?.trim?.()),
@@ -188,6 +191,7 @@ export function draftFromExport(doc) {
   const d = emptyDraft();
   for (const [k, v] of Object.entries(doc.client ?? {})) if (v != null) d.client[k] = v;
   for (const [id, m] of Object.entries(doc.measurements ?? {})) {
+    if (m.status === "derived") continue;
     if (m.value != null) d.measurements[id] = String(m.value);
     else if (m.status === "unknown") d.skipped[id] = true;
   }

@@ -200,7 +200,7 @@ const VIEWS = {
     const missingMeasures = r.missing.filter((x) => x.where === "measure");
     const missingOther = r.missing.filter((x) => x.where !== "measure");
     const groups = Object.entries(GROUPS).map(([g, title]) => {
-      const rows = MEASUREMENTS.filter((m) => m.group === g).map((m) => {
+      const rows = MEASUREMENTS.filter((m) => m.group === g && !m.derivedFrom).map((m) => {
         const v = draft.measurements[m.id];
         const lvl = draft.skipped[m.id] ? "info" : checkValue(m, v).level;
         const shown = draft.skipped[m.id] ? "Unknown" : v === undefined || v === "" ? "—" : m.options ? (v === "L" ? "Left" : "Right") : `${v} ${unitLabel(m.unit)}`;

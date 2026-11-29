@@ -288,10 +288,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -363,10 +367,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -438,10 +446,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -513,10 +525,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -588,10 +604,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -663,10 +683,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -738,10 +762,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -813,10 +841,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -888,10 +920,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -963,10 +999,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1038,10 +1078,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1113,10 +1157,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1188,10 +1236,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1263,10 +1315,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1338,10 +1394,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1413,10 +1473,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1459,7 +1523,7 @@
         "S": {
           "type": "object",
           "title": "S · Aiming eye",
-          "description": "Dominant eye test: left or right.",
+          "description": "Same side as T: your aiming eye always matches your trigger hand.",
           "required": [
             "name",
             "group",
@@ -1487,10 +1551,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1532,8 +1600,8 @@
         },
         "T": {
           "type": "object",
-          "title": "T · Shooting hand",
-          "description": "Hand on the trigger: left or right.",
+          "title": "T · Shooting side",
+          "description": "The side you shoot from: the hand on the trigger and the eye you aim with.",
           "required": [
             "name",
             "group",
@@ -1543,7 +1611,7 @@
           ],
           "properties": {
             "name": {
-              "const": "Shooting hand"
+              "const": "Shooting side"
             },
             "group": {
               "const": "head"
@@ -1561,10 +1629,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1636,10 +1708,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1711,10 +1787,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1786,10 +1866,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1861,10 +1945,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -1936,10 +2024,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2011,10 +2103,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2086,10 +2182,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2161,10 +2261,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2236,10 +2340,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2311,10 +2419,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2386,10 +2498,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2461,10 +2577,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2536,10 +2656,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2611,10 +2735,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2686,10 +2814,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2761,10 +2893,14 @@
             "status": {
               "enum": [
                 "measured",
+                "derived",
                 "unknown",
                 "missing"
               ],
-              "description": "unknown = client could not measure it; missing = left blank"
+              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
+            },
+            "derived_from": {
+              "type": "string"
             },
             "how_measured": {
               "type": "string"
@@ -2832,25 +2968,6 @@
             "null"
           ],
           "title": "Other action type"
-        },
-        "bolt_side": {
-          "enum": [
-            "L",
-            "R",
-            null
-          ],
-          "title": "Bolt handle side",
-          "description": "L = Left; R = Right"
-        },
-        "mag_side": {
-          "enum": [
-            "auto",
-            "L",
-            "R",
-            null
-          ],
-          "title": "Spare magazine side",
-          "description": "auto = Away from my cheek (standard); L = Left; R = Right"
         },
         "action_model_serial": {
           "type": [
@@ -3052,7 +3169,7 @@
         "bolt_side": {
           "type": "object",
           "title": "bolt_side",
-          "description": "Fusion bolt_dir: +1 right, -1 left. Hardware side, not tied to handedness.",
+          "description": "Fusion bolt_dir: +1 right, -1 left. Left and right-hand actions put the bolt on the shooting side, so it follows T. Formula: same side as T",
           "required": [
             "value",
             "unit",
@@ -3071,7 +3188,7 @@
               "const": null
             },
             "method": {
-              "const": "rifle"
+              "const": "derived"
             },
             "sources": {
               "type": "array",
@@ -3097,7 +3214,7 @@
         "mag_side": {
           "type": "object",
           "title": "mag_side",
-          "description": "Fusion mag_side: +1 right, -1 left; default -face_side (away from the cheek, which is the shooting-hand side). The harness boss goes on the other side.",
+          "description": "Fusion mag_side: +1 right, -1 left; the shooting-hand side, away from the cheek. The harness boss goes on the other side. Formula: same side as T",
           "required": [
             "value",
             "unit",
@@ -3116,7 +3233,7 @@
               "const": null
             },
             "method": {
-              "const": "rifle"
+              "const": "derived"
             },
             "sources": {
               "type": "array",
