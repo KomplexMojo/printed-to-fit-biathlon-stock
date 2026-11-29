@@ -1,0 +1,18 @@
+{
+  "name": "biathlon-fit-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Client fitting PWA for a made-to-measure 3D-printed biathlon stock. Exports a versioned JSON record for the CAD model.",
+  "scripts": {
+    "schema": "node tools/build-schema.mjs",
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8765",
+    "deploy": "./deploy.sh"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "playwright-core": "^1.65.1"
+  }
+}

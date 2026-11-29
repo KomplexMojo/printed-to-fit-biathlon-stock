@@ -1,0 +1,3613 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://komplexmojo.github.io/printed-to-fit-biathlon-stock/schema/biathlon-stock-fit.v1.schema.json",
+  "title": "Biathlon stock fit record",
+  "description": "Client measurements for a made-to-measure 3D-printed biathlon stock, exported by the fitting app. Lengths in mm, angles in degrees, mass in kg. Letters A to AJ (no I, no O) match the printed Fit Measurement Form. cad_parameters keys match the print-design Fusion model (designs/biathlon-stock/fusion, stock_params.py / DEMO_PARAMS); only athlete-fitted parameters are listed. measurements[*].drives_design marks the letters that shape the stock.",
+  "type": "object",
+  "required": [
+    "schema",
+    "document",
+    "units",
+    "coordinate_frame",
+    "client",
+    "athlete",
+    "measurements",
+    "rifle",
+    "cad_parameters",
+    "validation",
+    "sign_off"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "const": "biathlon-stock-fit"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^1\\.\\d+\\.\\d+$"
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "created_at",
+        "generator"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "const": "mm"
+        },
+        "angle": {
+          "const": "deg"
+        },
+        "mass": {
+          "const": "kg"
+        }
+      }
+    },
+    "coordinate_frame": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "string"
+        },
+        "y": {
+          "type": "string"
+        },
+        "z": {
+          "type": "string"
+        }
+      }
+    },
+    "client": {
+      "type": "object",
+      "required": [
+        "name",
+        "email",
+        "date_measured"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Full name"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Email"
+        },
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Phone"
+        },
+        "club_nation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Club / nation"
+        },
+        "date_measured": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Date measured",
+          "description": "YYYY-MM-DD"
+        },
+        "measured_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Measured by (helper)"
+        }
+      }
+    },
+    "athlete": {
+      "type": "object",
+      "properties": {
+        "shooting_hand": {
+          "enum": [
+            "L",
+            "R",
+            null
+          ],
+          "description": "Measurement T"
+        },
+        "aiming_eye": {
+          "enum": [
+            "L",
+            "R",
+            null
+          ],
+          "description": "Measurement S"
+        },
+        "cross_dominant": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "stock_handedness": {
+          "enum": [
+            "left",
+            "right",
+            null
+          ],
+          "description": "Drives Fusion face_side"
+        }
+      }
+    },
+    "marking": {
+      "type": "object",
+      "description": "Text debossed on the stock. serial is assigned by the CAD build (hash of the configuration).",
+      "properties": {
+        "athlete_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "athlete_club": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "serial": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "serial_note": {
+          "type": "string"
+        }
+      }
+    },
+    "measurement_groups": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "const": "Body"
+        },
+        "hand": {
+          "const": "Hand (shooting hand)"
+        },
+        "head": {
+          "const": "Head"
+        },
+        "prone": {
+          "const": "Prone position"
+        },
+        "standing": {
+          "const": "Standing position"
+        },
+        "rifle": {
+          "const": "Current rifle"
+        }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "AA",
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "AF",
+        "AG",
+        "AH",
+        "AI",
+        "AJ"
+      ],
+      "properties": {
+        "A": {
+          "type": "object",
+          "title": "A · Standing height",
+          "description": "Barefoot, back and heels against a wall; floor to top of head.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Standing height"
+            },
+            "group": {
+              "const": "body"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 1000,
+              "maximum": 2400
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "B": {
+          "type": "object",
+          "title": "B · Upper arm length",
+          "description": "Arm hanging; bony shoulder point to tip of the elbow.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Upper arm length"
+            },
+            "group": {
+              "const": "body"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 180,
+              "maximum": 500
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "C": {
+          "type": "object",
+          "title": "C · Forearm length",
+          "description": "Elbow bent 90°; elbow crease to wrist crease.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Forearm length"
+            },
+            "group": {
+              "const": "body"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 150,
+              "maximum": 420
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "D": {
+          "type": "object",
+          "title": "D · Crook-of-elbow reach",
+          "description": "Elbow bent 90°, rod laid along the forearm: inside of the elbow crook to the pad of the index finger's first joint (trigger position).",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Crook-of-elbow reach"
+            },
+            "group": {
+              "const": "body"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 200,
+              "maximum": 520
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "E": {
+          "type": "object",
+          "title": "E · Shoulder pocket depth",
+          "description": "Lay a ruler vertically across the front of the shoulder (collarbone to arm muscle); deepest gap behind it.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Shoulder pocket depth"
+            },
+            "group": {
+              "const": "body"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 80
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "F": {
+          "type": "object",
+          "title": "F · Hand length",
+          "description": "Palm flat, fingers together: wrist crease to middle fingertip.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Hand length"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 120,
+              "maximum": 260
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "G": {
+          "type": "object",
+          "title": "G · Palm length",
+          "description": "Wrist crease to the crease at the base of the middle finger.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Palm length"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 60,
+              "maximum": 160
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "H": {
+          "type": "object",
+          "title": "H · Index finger reach",
+          "description": "Index finger straight: base crease to the crease of the first joint from the tip.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Index finger reach"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 25,
+              "maximum": 95
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "J": {
+          "type": "object",
+          "title": "J · Hand breadth",
+          "description": "Across the knuckles, index to little finger, fingers together (caliper or ruler).",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Hand breadth"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 50,
+              "maximum": 130
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "K": {
+          "type": "object",
+          "title": "K · Hand circumference",
+          "description": "Tape around the knuckles, thumb excluded.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Hand circumference"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 130,
+              "maximum": 300
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "L": {
+          "type": "object",
+          "title": "L · Wrist circumference",
+          "description": "Tape around the wrist just above the wrist bone.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Wrist circumference"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 100,
+              "maximum": 250
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "M": {
+          "type": "object",
+          "title": "M · Grip diameter",
+          "description": "Largest tube or dowel you can wrap with fingertips just touching the palm.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Grip diameter"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 20,
+              "maximum": 65
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "N": {
+          "type": "object",
+          "title": "N · Thumb length",
+          "description": "Base crease of the thumb to the thumb tip.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Thumb length"
+            },
+            "group": {
+              "const": "hand"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 35,
+              "maximum": 100
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "P": {
+          "type": "object",
+          "title": "P · Cheek-to-eye height",
+          "description": "Head in shooting posture: cheek contact point up to the centre of the aiming pupil (mirror or photo).",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Cheek-to-eye height"
+            },
+            "group": {
+              "const": "head"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 5,
+              "maximum": 80
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "Q": {
+          "type": "object",
+          "title": "Q · Pupil distance",
+          "description": "Centre of one pupil to the other (optician's PD).",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Pupil distance"
+            },
+            "group": {
+              "const": "head"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 45,
+              "maximum": 85
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "R": {
+          "type": "object",
+          "title": "R · Eye-to-cheek offset",
+          "description": "Sideways distance, aiming pupil to cheek contact point.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Eye-to-cheek offset"
+            },
+            "group": {
+              "const": "head"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 70
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "S": {
+          "type": "object",
+          "title": "S · Aiming eye",
+          "description": "Dominant eye test: left or right.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Aiming eye"
+            },
+            "group": {
+              "const": "head"
+            },
+            "unit": {
+              "const": "side"
+            },
+            "value": {
+              "enum": [
+                "L",
+                "R",
+                null
+              ]
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "T": {
+          "type": "object",
+          "title": "T · Shooting hand",
+          "description": "Hand on the trigger: left or right.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Shooting hand"
+            },
+            "group": {
+              "const": "head"
+            },
+            "unit": {
+              "const": "side"
+            },
+            "value": {
+              "enum": [
+                "L",
+                "R",
+                null
+              ]
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "U": {
+          "type": "object",
+          "title": "U · Shoulder pocket height, prone",
+          "description": "In prone with rifle: top to bottom of where the butt plate touches the shoulder.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Shoulder pocket height, prone"
+            },
+            "group": {
+              "const": "prone"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 30,
+              "maximum": 220
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "V": {
+          "type": "object",
+          "title": "V · Elbow to hand-stop",
+          "description": "Support elbow on the mat to the front of the support hand at the hand-stop.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Elbow to hand-stop"
+            },
+            "group": {
+              "const": "prone"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 150,
+              "maximum": 550
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "W": {
+          "type": "object",
+          "title": "W · Neck angle, prone",
+          "description": "Angle between the line of the back and the line of the neck, head on the comb.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Neck angle, prone"
+            },
+            "group": {
+              "const": "prone"
+            },
+            "unit": {
+              "const": "deg"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 120
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "X": {
+          "type": "object",
+          "title": "X · Pocket to armpit, prone",
+          "description": "Centre of the shoulder pocket straight down to the armpit crease (sets the hook).",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Pocket to armpit, prone"
+            },
+            "group": {
+              "const": "prone"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 10,
+              "maximum": 200
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "Y": {
+          "type": "object",
+          "title": "Y · Shoulder pocket height, standing",
+          "description": "In standing with rifle: top to bottom of where the butt plate touches the shoulder.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Shoulder pocket height, standing"
+            },
+            "group": {
+              "const": "standing"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 30,
+              "maximum": 220
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "Z": {
+          "type": "object",
+          "title": "Z · Support hand height",
+          "description": "Support elbow resting on the hip: top of the hip bone up to the top of the support hand (forend contact).",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Support hand height"
+            },
+            "group": {
+              "const": "standing"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 30,
+              "maximum": 450
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AA": {
+          "type": "object",
+          "title": "AA · Current length of pull",
+          "description": "Trigger blade to the centre of the butt plate face.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Current length of pull"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 220,
+              "maximum": 450
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AB": {
+          "type": "object",
+          "title": "AB · Current comb height",
+          "description": "Comb top relative to bore centre line (+ above, − below).",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Current comb height"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": -60,
+              "maximum": 120
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AC": {
+          "type": "object",
+          "title": "AC · Current butt plate drop",
+          "description": "Bore centre line down to the centre of the butt plate.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Current butt plate drop"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 180
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AD": {
+          "type": "object",
+          "title": "AD · Current butt height",
+          "description": "Butt plate heel (top) to toe (bottom), hook excluded.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Current butt height"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 60,
+              "maximum": 220
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AE": {
+          "type": "object",
+          "title": "AE · Current hook length",
+          "description": "Butt plate face back to the rear tip of the hook.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Current hook length"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 180
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AF": {
+          "type": "object",
+          "title": "AF · Current hook drop",
+          "description": "Bore centre line down to the hook's inside contact surface.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Current hook drop"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 40,
+              "maximum": 300
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AG": {
+          "type": "object",
+          "title": "AG · Trigger to hand-stop",
+          "description": "Trigger blade forward to the front face of the hand-stop.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Trigger to hand-stop"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 200,
+              "maximum": 600
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AH": {
+          "type": "object",
+          "title": "AH · Trigger to front harness",
+          "description": "Trigger blade forward to the front harness connector.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Trigger to front harness"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 150,
+              "maximum": 700
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AI": {
+          "type": "object",
+          "title": "AI · Trigger to rear harness",
+          "description": "Trigger blade back to the rear harness connector.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Trigger to rear harness"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 30,
+              "maximum": 500
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        },
+        "AJ": {
+          "type": "object",
+          "title": "AJ · Trigger to standing hand",
+          "description": "Trigger blade forward to the centre of the support hand in standing.",
+          "required": [
+            "name",
+            "group",
+            "unit",
+            "value",
+            "status"
+          ],
+          "properties": {
+            "name": {
+              "const": "Trigger to standing hand"
+            },
+            "group": {
+              "const": "rifle"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 30,
+              "maximum": 450
+            },
+            "status": {
+              "enum": [
+                "measured",
+                "unknown",
+                "missing"
+              ],
+              "description": "unknown = client could not measure it; missing = left blank"
+            },
+            "how_measured": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "typical_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "accepted_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "flag": {
+              "enum": [
+                "outside_typical_range"
+              ]
+            },
+            "drives_design": {
+              "type": "boolean"
+            },
+            "drives": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "rifle": {
+      "type": "object",
+      "properties": {
+        "make_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Rifle make and model"
+        },
+        "action_type": {
+          "enum": [
+            "straight_pull",
+            "bolt",
+            "other",
+            null
+          ],
+          "title": "Action type",
+          "description": "straight_pull = Straight-pull (Fortner); bolt = Bolt action; other = Other"
+        },
+        "action_type_other": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Other action type"
+        },
+        "bolt_side": {
+          "enum": [
+            "L",
+            "R",
+            null
+          ],
+          "title": "Bolt handle side",
+          "description": "L = Left; R = Right"
+        },
+        "mag_side": {
+          "enum": [
+            "auto",
+            "L",
+            "R",
+            null
+          ],
+          "title": "Spare magazine side",
+          "description": "auto = Away from my cheek (standard); L = Left; R = Right"
+        },
+        "action_model_serial": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Action model / serial no."
+        },
+        "barrel_make": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Barrel make"
+        },
+        "barrel_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "title": "Barrel length",
+          "description": "Unit: mm",
+          "minimum": 300,
+          "maximum": 900
+        },
+        "barrel_diameter_action_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "title": "Barrel diameter at the action",
+          "description": "Unit: mm",
+          "minimum": 12,
+          "maximum": 40
+        },
+        "barrel_diameter_muzzle_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "title": "Barrel diameter at the muzzle",
+          "description": "Unit: mm",
+          "minimum": 10,
+          "maximum": 40
+        },
+        "barrel_profile": {
+          "enum": [
+            "standard",
+            "heavy",
+            "fluted",
+            "unknown",
+            null
+          ],
+          "title": "Barrel profile",
+          "description": "standard = Standard; heavy = Heavy; fluted = Fluted; unknown = Not sure"
+        },
+        "trigger_make_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Trigger make and model"
+        },
+        "trigger_type": {
+          "enum": [
+            "single_stage",
+            "two_stage",
+            null
+          ],
+          "title": "Trigger type",
+          "description": "single_stage = Single-stage; two_stage = Two-stage"
+        },
+        "rear_sight": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Rear sight (diopter)"
+        },
+        "front_sight": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Front sight"
+        },
+        "snow_cover": {
+          "enum": [
+            "yes",
+            "no",
+            null
+          ],
+          "title": "Snow cover fitted?",
+          "description": "yes = Yes; no = No"
+        },
+        "current_stock": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Current stock"
+        },
+        "spare_mag_count": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "title": "Spare magazines carried",
+          "description": "Unit: count",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "spare_mag_location": {
+          "enum": [
+            "forend",
+            "butt",
+            "other",
+            null
+          ],
+          "title": "Where are the spares carried?",
+          "description": "forend = Fore-end; butt = Butt; other = Other"
+        },
+        "harness": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Harness type"
+        },
+        "hand_stop_rail": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Hand-stop and rail model"
+        },
+        "weight_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "title": "Rifle weight today",
+          "description": "Unit: kg",
+          "minimum": 2,
+          "maximum": 7
+        }
+      }
+    },
+    "cad_parameters": {
+      "type": "object",
+      "description": "Values ready for the CAD model. method: direct = measurement as given; derived = formula of measurements; rifle = from rifle details; design_input = the measurements feed the parameter but the rule is a design decision, so value is null.",
+      "additionalProperties": false,
+      "properties": {
+        "handedness": {
+          "type": "object",
+          "title": "handedness",
+          "description": "Fusion face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "left",
+                "right",
+                null
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "method": {
+              "const": "direct"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "bolt_side": {
+          "type": "object",
+          "title": "bolt_side",
+          "description": "Fusion bolt_dir: +1 right, -1 left. Hardware side, not tied to handedness.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "left",
+                "right",
+                null
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "method": {
+              "const": "rifle"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "mag_side": {
+          "type": "object",
+          "title": "mag_side",
+          "description": "Fusion mag_side: +1 right, -1 left; default -face_side (away from the cheek, which is the shooting-hand side). The harness boss goes on the other side.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "left",
+                "right",
+                null
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "method": {
+              "const": "rifle"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "lop": {
+          "type": "object",
+          "title": "lop",
+          "description": "Trigger blade to butt-plate centre; one value for prone and standing. The rear stock length follows it.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "direct"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "cheek_to_eye": {
+          "type": "object",
+          "title": "cheek_to_eye",
+          "description": "Comb top = sight-line height above the bore minus this.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "direct"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "handstop_position": {
+          "type": "object",
+          "title": "handstop_position",
+          "description": "Trigger blade to the hand-stop face.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "direct"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "harness_front_position": {
+          "type": "object",
+          "title": "harness_front_position",
+          "description": "X of the harness T-slot boss (forward of the trigger is positive).",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "direct"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "harness_rear_position": {
+          "type": "object",
+          "title": "harness_rear_position",
+          "description": "X of the rear harness connector (behind the trigger, so negative). Formula: -AI",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "derived"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "grip_circumference": {
+          "type": "object",
+          "title": "grip_circumference",
+          "description": "Grip girth; grip depth and width scale with it. Formula: pi * M",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "derived"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "grip_length": {
+          "type": "object",
+          "title": "grip_length",
+          "description": "Grip top to bottom = hand breadth; the IBU 140 mm depth caps it.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "direct"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "grip_swell": {
+          "type": "object",
+          "title": "grip_swell",
+          "description": "Palm swell on the grip's back (starting rule). Formula: G / 20",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "derived"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        }
+      }
+    },
+    "ibu_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule",
+          "text"
+        ]
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknown": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slot"
+        ],
+        "properties": {
+          "slot": {
+            "enum": [
+              "harness_clip",
+              "sling_clip",
+              "rifle_left",
+              "rifle_right",
+              "prone_side",
+              "standing_side",
+              "face_front"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mime_type": {
+            "type": "string"
+          },
+          "width_px": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height_px": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "data_url": {
+            "type": "string",
+            "pattern": "^data:image/"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sign_off": {
+      "type": "object",
+      "required": [
+        "confirmed"
+      ],
+      "properties": {
+        "confirmed": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
