@@ -1,5 +1,6 @@
 import { STEPS, MEASUREMENTS, CLIENT_FIELDS, RIFLE_FIELDS, PHOTO_SLOTS, GROUPS, APP_VERSION, SCHEMA_VERSION } from "./definitions.js";
 import { BY_ID, emptyDraft, checkValue, crossChecks, report, buildExport, exportFileName, draftFromExport } from "./model.js";
+const ASKED = MEASUREMENTS.filter((m) => !m.derivedFrom);   // S follows T and is not asked
 import { loadDraft, saveDraft, clearDraft } from "./store.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -42,7 +43,7 @@ function stepStatus(step) {
 }
 
 function measuredCount() {
-  return MEASUREMENTS.filter((m) => (draft.measurements[m.id] ?? "") !== "" || draft.skipped[m.id]).length;
+  return ASKED.filter((m) => (draft.measurements[m.id] ?? "") !== "" || draft.skipped[m.id]).length;
 }
 
 // ------------------------------------------------------------------ render
@@ -53,9 +54,9 @@ function render() {
   $("#steps").innerHTML = STEPS.map((s, k) => `
     <li><button type="button" class="step-link ${k === i ? "current" : ""}" data-goto="${k}" data-status="${k === 0 ? "" : stepStatus(s)}" ${k === i ? 'aria-current="step"' : ""}>
       <span class="dot">${k === 0 ? "" : k}</span><span class="lbl">${esc(s.title)}</span></button></li>`).join("");
-  const pct = Math.round((measuredCount() / MEASUREMENTS.length) * 100);
+  const pct = Math.round((measuredCount() / ASKED.length) * 100);
   $("#progress-bar").style.width = `${pct}%`;
-  $("#progress-text").textContent = `${measuredCount()} of ${MEASUREMENTS.length} measurements`;
+  $("#progress-text").textContent = `${measuredCount()} of ${ASKED.length} measurements`;
   $("#mobile-step").textContent = i === 0 ? "Getting started" : `Step ${i} of ${STEPS.length - 1} · ${step.title}`;
 
   const view = $("#view");
@@ -149,12 +150,12 @@ const VIEWS = {
       <div class="hero">
         <p class="eyebrow">Made-to-measure biathlon stock</p>
         <h1>Your fitting, step by step</h1>
-        <p class="lead">This guide collects everything we need to shape a stock around your body and your rifle. It takes about 30 minutes with a helper. Each measurement has a letter, and the drawings show exactly where to take it.</p>
+        <p class="lead">This guide collects everything we need to shape a stock around your body and your rifle. It takes about 10 minutes with a helper. Each measurement has a letter, and the drawings show exactly where to take it.</p>
         ${resume}
       </div>
       <div class="cards3">
-        <div class="mini"><h3>You will need</h3><ul><li>Tape measure and a 30 cm ruler</li><li>A helper and a phone camera</li><li>A wall, a mirror and a 25–40 mm tube or dowel</li><li>Your current rifle, set up as you shoot it</li></ul></div>
-        <div class="mini"><h3>How to measure</h3><ul><li>Wear light race clothing</li><li>Measure your shooting side only</li><li>Take each one twice and enter the average</li><li>Everything is in millimetres, except W in degrees</li></ul></div>
+        <div class="mini"><h3>You will need</h3><ul><li>Tape measure and a 30 cm ruler</li><li>A helper and a phone camera</li><li>A mirror, and a few tubes or dowels about 30–48 mm across (for D)</li><li>Your current rifle, set up as you shoot it</li></ul></div>
+        <div class="mini"><h3>How to measure</h3><ul><li>Wear light race clothing</li><li>Measure your shooting side only</li><li>Take each one twice and enter the average</li><li>Everything is in millimetres</li></ul></div>
         <div class="mini"><h3>Your data</h3><ul><li>Answers are saved on this device as you go</li><li>Works offline once loaded</li><li>At the end you download one file and send it to your stock maker</li><li>Not sure of a value? Mark it “Can't measure”</li></ul></div>
       </div>
       <div class="row-actions">
@@ -373,8 +374,8 @@ function refreshNav() {
     const k = Number(el.dataset.goto);
     if (k) el.dataset.status = stepStatus(STEPS[k]);
   }
-  $("#progress-bar").style.width = `${Math.round((measuredCount() / MEASUREMENTS.length) * 100)}%`;
-  $("#progress-text").textContent = `${measuredCount()} of ${MEASUREMENTS.length} measurements`;
+  $("#progress-bar").style.width = `${Math.round((measuredCount() / ASKED.length) * 100)}%`;
+  $("#progress-text").textContent = `${measuredCount()} of ${ASKED.length} measurements`;
   if (STEPS[i].kind === "rifle") {
     // re-render only when a conditional field toggles
   }
