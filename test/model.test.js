@@ -23,13 +23,12 @@ function sample() {
 }
 
 test("range checks: ok, warning, error, cm hint", () => {
-  assert.equal(checkValue(BY_ID.A, "1780").level, "ok");
-  assert.equal(checkValue(BY_ID.A, "2100").level, "warn");
-  assert.equal(checkValue(BY_ID.A, "abc").level, "error");
-  const cm = checkValue(BY_ID.A, "178");
+  assert.equal(checkValue(BY_ID.AA, "335").level, "ok");
+  assert.equal(checkValue(BY_ID.AA, "400").level, "warn");
+  assert.equal(checkValue(BY_ID.AA, "abc").level, "error");
+  const cm = checkValue(BY_ID.AA, "35");
   assert.equal(cm.level, "error");
   assert.match(cm.msg, /centimetres/);
-  assert.equal(checkValue(BY_ID.AB, "-5").level, "ok");
   assert.equal(checkValue(BY_ID.S, "L").level, "ok");
 });
 
@@ -50,10 +49,11 @@ test("complete sample is ready and validates against the schema", () => {
   assert.equal(doc.cad_parameters.mag_side.value, "left");          // default: shooting-hand side, away from the cheek
   assert.equal(doc.cad_parameters.hook_drop, undefined);            // locked in CAD, no longer exported
   assert.equal(doc.measurements.AA.drives_design, true);
-  assert.equal(doc.measurements.AD.drives_design, false);
   assert.equal(doc.marking.athlete_name, "Test Athlete");
   assert.equal(doc.marking.serial, null);
-  assert.equal(doc.measurements.W.unit, "deg");
+  assert.equal(doc.measurements.AA.letter, "F");
+  assert.equal(doc.measurements.T.letter, "A");
+  assert.deepEqual(Object.keys(doc.measurements).sort(), ["AA", "AG", "AH", "AI", "G", "J", "M", "P", "S", "T"]);
   assert.equal(doc.athlete.cross_dominant, false);
 });
 
@@ -62,16 +62,16 @@ test("empty draft still exports a schema-valid record with nulls", () => {
   Object.assign(d.client, { name: "X", email: "x@y.z", date_measured: "2026-11-23" });
   const doc = buildExport(d);
   assert.ok(validate(doc), JSON.stringify(validate.errors, null, 2));
-  assert.equal(doc.measurements.A.status, "missing");
+  assert.equal(doc.measurements.AA.status, "missing");
   assert.equal(doc.cad_parameters.lop.value, null);
 });
 
 test("skipped values export as unknown", () => {
-  const d = sample(); delete d.measurements.E; d.skipped.E = true;
+  const d = sample(); delete d.measurements.P; d.skipped.P = true;
   const doc = buildExport(d);
-  assert.equal(doc.measurements.E.status, "unknown");
+  assert.equal(doc.measurements.P.status, "unknown");
   assert.equal(doc.cad_parameters.lop.value, Number(d.measurements.AA));
-  assert.deepEqual(doc.validation.unknown, ["E"]);
+  assert.deepEqual(doc.validation.unknown, ["P"]);
 });
 
 test("round trip: export -> draft -> export", () => {
@@ -84,10 +84,7 @@ test("round trip: export -> draft -> export", () => {
   assert.deepEqual(doc2.cad_parameters, doc.cad_parameters);
 });
 
-test("cross checks flag an inconsistent hand", () => {
-  const d = sample(); d.measurements.G = "200";
-  assert.ok(report(d).warnings.some((w) => /Palm length/.test(w.msg)));
-});
+
 
 test("mag side can be chosen; missing fit letters warn", () => {
   const d = sample(); d.measurements.T = "R";
@@ -95,7 +92,7 @@ test("mag side can be chosen; missing fit letters warn", () => {
   assert.equal(buildExport(d).cad_parameters.bolt_side.value, "right");
   delete d.measurements.AG;
   const r = report(d);
-  assert.ok(r.warnings.some((w) => /AG .*shapes your stock/.test(w.msg)));
+  assert.ok(r.warnings.some((w) => /^G · .*shapes your stock/.test(w.msg)));
   assert.ok(r.ready);
 });
 

@@ -13,6 +13,7 @@ const measurement = (m) => ({
   description: m.how,
   required: ["name", "group", "unit", "value", "status"],
   properties: {
+    letter: m.letter ? { const: m.letter } : { type: "string" },
     name: { const: m.name },
     group: { const: m.group },
     unit: { const: m.unit },
@@ -38,7 +39,7 @@ const schema = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
   $id: SCHEMA_URL,
   title: "Biathlon stock fit record",
-  description: "Client measurements for a made-to-measure 3D-printed biathlon stock, exported by the fitting app. Lengths in mm, angles in degrees, mass in kg. Letters A to AJ (no I, no O) match the printed Fit Measurement Form. cad_parameters keys match the print-design Fusion model (designs/biathlon-stock/fusion, stock_params.py / DEMO_PARAMS); only athlete-fitted parameters are listed. measurements[*].drives_design marks the letters that shape the stock.",
+  description: "Client measurements for a made-to-measure 3D-printed biathlon stock, exported by the fitting app. Lengths in mm, angles in degrees, mass in kg. Measurement keys are the original form ids; `letter` is the letter shown to the client (A to J, no I). cad_parameters keys match the print-design Fusion model (designs/biathlon-stock/fusion, stock_params.py / DEMO_PARAMS); only athlete-fitted parameters are listed. measurements[*].drives_design marks the letters that shape the stock.",
   type: "object",
   required: ["schema", "document", "units", "coordinate_frame", "client", "athlete", "measurements", "rifle", "cad_parameters", "validation", "sign_off"],
   properties: {

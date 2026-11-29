@@ -89,7 +89,7 @@ function measureField(id) {
   const skipped = !!draft.skipped[id];
   if (m.options) {
     return `<div class="mfield" id="f-${id}">
-      <span class="badge">${id}</span>
+      <span class="badge">${m.letter ?? id}</span>
       <div class="mtext"><label class="mname" id="l-${id}">${esc(m.name)}</label>${drivesTag(m)}<p class="how">${esc(m.how)}</p></div>
       <div class="seg" role="radiogroup" aria-labelledby="l-${id}">
         ${m.options.map((o) => `<button type="button" role="radio" aria-checked="${v === o}" class="seg-btn ${v === o ? "on" : ""}" data-side="${id}" data-val="${o}">${o === "L" ? "Left" : "Right"}</button>`).join("")}
@@ -98,7 +98,7 @@ function measureField(id) {
   }
   const u = unitLabel(m.unit);
   return `<div class="mfield ${skipped ? "skipped" : ""}" id="f-${id}">
-    <span class="badge">${id}</span>
+    <span class="badge">${m.letter ?? id}</span>
     <div class="mtext"><label class="mname" for="in-${id}">${esc(m.name)}</label>${drivesTag(m)}<p class="how">${esc(m.how)}</p>
       <p class="typ">Typical ${m.typical[0]}–${m.typical[1]} ${u}</p></div>
     <div class="inwrap">
@@ -168,7 +168,7 @@ const VIEWS = {
   },
   measure(step) {
     const n = STEPS.indexOf(step);
-    return `<header class="vh"><p class="eyebrow">Step ${n} · ${step.ids[0]}${step.ids.length > 1 ? ` to ${step.ids.at(-1)}` : ""}</p><h2>${esc(step.title)}</h2>
+    return `<header class="vh"><p class="eyebrow">Step ${n} · ${BY_ID[step.ids[0]].letter}${step.ids.length > 1 ? ` to ${BY_ID[step.ids.at(-1)].letter}` : ""}</p><h2>${esc(step.title)}</h2>
       <p class="intro">${esc(step.intro ?? "")}</p></header>
       <div class="measure-layout">${figureBlock(step)}<div class="mlist">${step.ids.map(measureField).join("")}</div></div>`;
   },
@@ -204,9 +204,9 @@ const VIEWS = {
         const v = draft.measurements[m.id];
         const lvl = draft.skipped[m.id] ? "info" : checkValue(m, v).level;
         const shown = draft.skipped[m.id] ? "Unknown" : v === undefined || v === "" ? "—" : m.options ? (v === "L" ? "Left" : "Right") : `${v} ${unitLabel(m.unit)}`;
-        return `<tr data-level="${lvl}"><td><span class="badge sm">${m.id}</span></td><td>${esc(m.name)}${m.drives ? ' <span class="drives-tag sm" title="Shapes your stock">fit</span>' : ""}</td><td class="val">${esc(shown)}</td></tr>`;
+        return `<tr data-level="${lvl}"><td><span class="badge sm">${m.letter ?? m.id}</span></td><td>${esc(m.name)}${m.drives ? ' <span class="drives-tag sm" title="Shapes your stock">fit</span>' : ""}</td><td class="val">${esc(shown)}</td></tr>`;
       }).join("");
-      return `<div class="rgroup"><h4>${esc(title)}</h4><table>${rows}</table></div>`;
+      return rows ? `<div class="rgroup"><h4>${esc(title)}</h4><table>${rows}</table></div>` : "";
     }).join("");
     return `<header class="vh"><p class="eyebrow">Step ${n}</p><h2>${esc(step.title)}</h2>
       <p class="intro">Check your answers, confirm, then download your fitting file and send it to your stock maker.</p></header>

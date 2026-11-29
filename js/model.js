@@ -64,9 +64,9 @@ export function report(draft) {
   for (const m of MEASUREMENTS) {
     const r = checkValue(m, draft.measurements[m.id]);
     if (m.derivedFrom) continue;
-    if (r.level === "empty") { if (!draft.skipped[m.id]) missing.push({ where: "measure", key: m.id, label: `${m.id} · ${m.name}` }); }
-    else if (r.level === "error") errors.push({ where: "measure", key: m.id, msg: `${m.id} · ${m.name}: ${r.msg}` });
-    else if (r.level === "warn") warnings.push({ where: "measure", key: m.id, msg: `${m.id} · ${m.name}: ${r.msg}` });
+    if (r.level === "empty") { if (!draft.skipped[m.id]) missing.push({ where: "measure", key: m.id, label: `${m.letter ?? m.id} · ${m.name}` }); }
+    else if (r.level === "error") errors.push({ where: "measure", key: m.id, msg: `${m.letter ?? m.id} · ${m.name}: ${r.msg}` });
+    else if (r.level === "warn") warnings.push({ where: "measure", key: m.id, msg: `${m.letter ?? m.id} · ${m.name}: ${r.msg}` });
   }
   for (const f of RIFLE_FIELDS) {
     if (f.type !== "number") continue;
@@ -79,7 +79,7 @@ export function report(draft) {
     if (!m.drives) continue;
     const v = draft.measurements[m.id];
     if (v === undefined || v === null || v === "")
-      warnings.push({ where: "measure", key: m.id, msg: `${m.id} · ${m.name} shapes your stock (${m.drives.replace(/\.$/, "").toLowerCase()}). Please measure it if you can.` });
+      warnings.push({ where: "measure", key: m.id, msg: `${m.letter ?? m.id} · ${m.name} shapes your stock (${m.drives.replace(/\.$/, "").toLowerCase()}). Please measure it if you can.` });
   }
   for (const c of crossChecks(draft)) warnings.push({ where: "measure", key: c.ids[0], msg: c.msg });
   const w = Number(draft.rifle.weight_kg);
@@ -103,6 +103,7 @@ export function buildExport(draft, { now = new Date(), includePhotos = true } = 
     const has = num[m.id] !== undefined;
     const chk = checkValue(m, draft.measurements[m.id]);
     measurements[m.id] = {
+      ...(m.letter ? { letter: m.letter } : {}),
       name: m.name,
       group: m.group,
       unit: m.unit,
