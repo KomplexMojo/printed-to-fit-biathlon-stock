@@ -1552,6 +1552,50 @@
             }
           }
         },
+        "prone_hand_length": {
+          "type": "object",
+          "title": "prone_hand_length",
+          "description": "Hand width: the fore-end underside rises to the shallow hand zone this far behind the hand stop (belly_x1 = handstop_position - prone_hand_length).",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "method": {
+              "const": "direct"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
         "harness_front_position": {
           "type": "object",
           "title": "harness_front_position",
