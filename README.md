@@ -21,7 +21,8 @@ measured, ranges, status (`measured` / `unknown` / `missing`) and `drives_design
 `cad_parameters` lists only what the athlete changes in the Fusion model (v1.1, print-design r49):
 `handedness` (face_side), `bolt_side` and `mag_side` (all three from the one shooting-side answer T; S follows T), `lop` (= AA), `cheek_to_eye` (P),
 `handstop_position` (AG), `harness_front_position` (AH), `harness_rear_position` (-AI),
-`grip_circumference` (pi x M), `grip_length` (J) and `grip_swell` (G / 20), each with `value`, `unit`,
+`grip_circumference` (pi x M), `grip_length` (J), `grip_swell` (G / 20) and `sling_type` (v1.3, print-design r59: `larsen` or
+`anschutz` from the rifle details; shapes the sling slot inside the hand stop), each with `value`, `unit`,
 `method`, `sources`, the Fusion parameter it feeds and any `formula`. Butt plate, hooks, block and
 action inlet are fixed in CAD; their letters stay on the form for reference.
 `marking` carries the name and club debossed on the stock; the CAD build assigns the serial.

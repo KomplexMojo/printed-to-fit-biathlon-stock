@@ -85,7 +85,7 @@ const schema = {
         description: [p.note, p.formula && `Formula: ${p.formula}`].filter(Boolean).join(" "),
         required: ["value", "unit", "method", "sources"],
         properties: {
-          value: p.unit ? { type: ["number", "null"] } : { enum: ["left", "right", null] },
+          value: p.unit ? { type: ["number", "null"] } : p.param === "sling_type" ? { enum: ["larsen", "anschutz", null] } : { enum: ["left", "right", null] },
           unit: { const: p.unit },
           method: { const: p.method },
           sources: { type: "array", items: { type: "string" } },

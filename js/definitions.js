@@ -10,7 +10,7 @@
 
 export const SCHEMA_ID = "biathlon-stock-fit";
 export const SCHEMA_VERSION = "1.2.0";
-export const APP_VERSION = "1.2.0";
+export const APP_VERSION = "1.3.0";
 
 export const MEASUREMENTS = [
   // ---- Body ----
@@ -70,6 +70,8 @@ export const RIFLE_FIELDS = [
   { key: "spare_mag_location", label: "Where are the spares carried?", type: "choice", options: [["forend", "Fore-end"], ["butt", "Butt"], ["other", "Other"]] },
   { key: "harness", label: "Harness type", type: "text" },
   { key: "hand_stop_rail", label: "Hand-stop and rail model", type: "text" },
+  { key: "sling_type", label: "Sling", type: "choice", options: [["larsen", "Larsen"], ["anschutz", "Anschütz"]],
+    hint: "Your sling's end tab slides into a slot inside the hand stop. We shape the slot for this sling's tab and brass eyelet." },
   { key: "weight_kg", label: "Rifle weight today", type: "number", unit: "kg", typical: [2.8, 5.2], limits: [2, 7], step: 0.01,
     hint: "Ready to shoot, without magazines." },
 ];
@@ -133,12 +135,12 @@ export const IBU_CONSTRAINTS = [
   { id: "marking_surface", rule: "IBU MC 3.1.6.4 l", limit_mm: { min_height: 40, start_from_trigger: 150 },
     text: "Flat marking surface at least 40 mm high on both sides, starting 150 mm in front of the trigger; no joint or bolt heads in it.",
     affected_parameters: ["handstop_position", "harness_front_position", "front_split"] },
-  { id: "sling_width", rule: "IBU MC (sling)", limit_mm: { max: 40 }, text: "Sling at most 40 mm wide.", affected_parameters: ["sling_slot_width"] },
+  { id: "sling_width", rule: "IBU MC (sling)", limit_mm: { max: 40 }, text: "Sling at most 40 mm wide.", affected_parameters: ["sling_type", "sling_tab_w"] },
 ];
 
 // CAD parameter mapping onto print-design designs/biathlon-stock/fusion (stock_params.py REGISTRY,
 // fusion_build_demo.py DEMO_PARAMS). Only what the athlete changes is listed (HANDOFF "Decided"):
-// stock length, cheek height, hand stop, harness positions, spare-mag side and the grip.
+// stock length, cheek height, hand stop, harness positions, spare-mag side, the grip and the sling type.
 // Everything else (butt plate, hooks, block, action inlet) is a fixed dimension in CAD.
 // method: "direct"  value = the measurement as given
 //         "derived" value = formula of measurements (formula given as text and computed here)
@@ -156,6 +158,9 @@ export const CAD_PARAMETERS = [
   { param: "mag_side", unit: null, sources: ["T"], method: "derived", formula: "same side as T", fusion: "mag_side",
     compute: (m) => sideWord(m.T),
     note: "Fusion mag_side: +1 right, -1 left; the shooting-hand side, away from the cheek. The harness boss goes on the other side." },
+  { param: "sling_type", unit: null, sources: ["rifle.sling_type"], method: "rifle", fusion: "sling_type",
+    compute: (m, r) => r?.sling_type ?? null,
+    note: "Fusion sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet." },
   { param: "lop", unit: "mm", sources: ["AA"], method: "direct", fusion: "lop = m_AA",
     compute: (m) => m.AA ?? null,
     note: "Trigger blade to butt-plate centre; one value for prone and standing. The rear stock length follows it." },

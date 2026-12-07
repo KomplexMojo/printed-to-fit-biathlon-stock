@@ -1214,6 +1214,15 @@
           ],
           "title": "Hand-stop and rail model"
         },
+        "sling_type": {
+          "enum": [
+            "larsen",
+            "anschutz",
+            null
+          ],
+          "title": "Sling",
+          "description": "larsen = Larsen; anschutz = Anschütz"
+        },
         "weight_kg": {
           "type": [
             "number",
@@ -1344,6 +1353,51 @@
             },
             "method": {
               "const": "derived"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "sling_type": {
+          "type": "object",
+          "title": "sling_type",
+          "description": "Fusion sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "larsen",
+                "anschutz",
+                null
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "method": {
+              "const": "rifle"
             },
             "sources": {
               "type": "array",

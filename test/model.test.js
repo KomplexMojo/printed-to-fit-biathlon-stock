@@ -107,3 +107,13 @@ test("aiming eye follows the shooting side", () => {
   const back = draftFromExport(JSON.parse(JSON.stringify(doc)));
   assert.equal(back.measurements.S, undefined);
 });
+
+test("sling type goes to cad_parameters and validates", () => {
+  const d = sample();
+  assert.equal(buildExport(d).cad_parameters.sling_type.value, null);
+  d.rifle.sling_type = "anschutz";
+  const doc = buildExport(d, { includePhotos: false });
+  assert.equal(doc.cad_parameters.sling_type.value, "anschutz");
+  assert.equal(doc.cad_parameters.sling_type.fusion, "sling_type");
+  assert.ok(validate(doc), JSON.stringify(validate.errors));
+});
