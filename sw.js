@@ -35,7 +35,9 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const key = req.mode === "navigate" ? "./" : req;
+    // A navigation to another page of the app (licences.html, print-services.html) gets that page; anything else the app shell.
+    const page = new URL(req.url).pathname.split("/").pop();
+    const key = req.mode !== "navigate" ? req : page && page !== "index.html" && ASSETS.includes(page) ? page : "./";
     const hit = await cache.match(key, { ignoreSearch: true });
     const net = fetch(req).then(async (res) => {
       if (res.ok && req.mode !== "navigate" && !res.redirected) await cache.put(req, res.clone());
