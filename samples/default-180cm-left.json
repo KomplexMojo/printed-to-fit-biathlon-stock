@@ -1,0 +1,508 @@
+{
+  "$schema": "https://komplexmojo.github.io/printed-to-fit-biathlon-stock/schema/biathlon-stock-fit.v1.schema.json",
+  "schema": {
+    "id": "biathlon-stock-fit",
+    "version": "1.4.0"
+  },
+  "document": {
+    "title": "Biathlon stock fit record",
+    "purpose": "Body, hand, head, position and rifle measurements for a made-to-measure 3D-printed biathlon stock. Feeds the parametric CAD model.",
+    "created_at": "2026-12-13T12:00:00.000Z",
+    "generator": {
+      "app": "biathlon-fit-pwa",
+      "version": "1.6.0"
+    },
+    "cad_target": {
+      "repository": "print-design",
+      "design": "designs/biathlon-stock/fusion",
+      "parameter_table": "stock_params.py REGISTRY + fusion_build_demo.py DEMO_PARAMS",
+      "loader": "fusion_load_params.py"
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "mass": "kg",
+    "side": "L | R (shooter's left / right)"
+  },
+  "coordinate_frame": {
+    "description": "Shooting frame used by the CAD model (print-design designs/biathlon-stock/fusion).",
+    "x": "Forward along the bore, 0 at the trigger blade",
+    "y": "Up in the shooting position, 0 on the bore line",
+    "z": "Lateral, +Z is always the shooter's right"
+  },
+  "client": {
+    "name": "Test Shooter",
+    "email": "test@example.com",
+    "phone": null,
+    "club_nation": "TEST",
+    "date_measured": "2026-12-13",
+    "measured_by": "Default values (not measured)"
+  },
+  "athlete": {
+    "shooting_hand": "L",
+    "aiming_eye": "L",
+    "cross_dominant": false,
+    "stock_handedness": "left"
+  },
+  "marking": {
+    "athlete_name": "Test Shooter",
+    "athlete_club": "TEST",
+    "serial": null,
+    "serial_note": "Assigned by the CAD build (stock_params.config_serial: hash of every parameter, name, club and design revision, e.g. R49-SFQ2TW)."
+  },
+  "measurement_groups": {
+    "body": "Body",
+    "hand": "Hand (shooting hand)",
+    "head": "Head",
+    "prone": "Prone position",
+    "standing": "Standing position",
+    "rifle": "Current rifle"
+  },
+  "measurements": {
+    "T": {
+      "letter": "A",
+      "name": "Shooting side",
+      "group": "head",
+      "unit": "side",
+      "value": "L",
+      "status": "measured",
+      "how_measured": "The side you shoot from: the hand on the trigger and the eye you aim with.",
+      "options": [
+        "L",
+        "R"
+      ],
+      "drives_design": true,
+      "drives": "Sets the side for the cheek, grip, bolt notch and spare mags."
+    },
+    "S": {
+      "name": "Aiming eye",
+      "group": "head",
+      "unit": "side",
+      "value": "L",
+      "status": "derived",
+      "derived_from": "T",
+      "how_measured": "Same side as T: your aiming eye always matches your trigger hand.",
+      "options": [
+        "L",
+        "R"
+      ],
+      "drives_design": false
+    },
+    "G": {
+      "letter": "B",
+      "name": "Palm length",
+      "group": "hand",
+      "unit": "mm",
+      "value": 110,
+      "status": "measured",
+      "how_measured": "Wrist crease to the crease at the base of the middle finger.",
+      "typical_range": [
+        90,
+        125
+      ],
+      "accepted_range": [
+        60,
+        160
+      ],
+      "drives_design": true,
+      "drives": "Sets the palm swell on the back of the grip."
+    },
+    "J": {
+      "letter": "C",
+      "name": "Hand breadth",
+      "group": "hand",
+      "unit": "mm",
+      "value": 84,
+      "status": "measured",
+      "how_measured": "Across the knuckles, index to little finger, fingers together (caliper or ruler).",
+      "typical_range": [
+        70,
+        100
+      ],
+      "accepted_range": [
+        50,
+        130
+      ],
+      "drives_design": true,
+      "drives": "Sets where the fore-end rises behind the hand stop."
+    },
+    "M": {
+      "letter": "D",
+      "name": "Grip diameter",
+      "group": "hand",
+      "unit": "mm",
+      "value": 42,
+      "status": "measured",
+      "how_measured": "Largest tube or dowel you can wrap with fingertips just touching the palm.",
+      "typical_range": [
+        30,
+        48
+      ],
+      "accepted_range": [
+        20,
+        65
+      ],
+      "drives_design": true,
+      "drives": "Sets the girth of the pistol grip."
+    },
+    "P": {
+      "letter": "E",
+      "name": "Cheek-to-eye height",
+      "group": "head",
+      "unit": "mm",
+      "value": 30,
+      "status": "measured",
+      "how_measured": "Head in shooting posture: cheek contact point up to the centre of the aiming pupil (mirror or photo).",
+      "typical_range": [
+        15,
+        45
+      ],
+      "accepted_range": [
+        5,
+        80
+      ],
+      "drives_design": true,
+      "drives": "Sets your cheek (comb) height."
+    },
+    "AA": {
+      "letter": "F",
+      "name": "Current length of pull",
+      "group": "rifle",
+      "unit": "mm",
+      "value": 359,
+      "status": "measured",
+      "how_measured": "Trigger blade to the centre of the butt plate face.",
+      "typical_range": [
+        290,
+        380
+      ],
+      "accepted_range": [
+        220,
+        450
+      ],
+      "drives_design": true,
+      "drives": "Sets the length of your new stock."
+    },
+    "AG": {
+      "letter": "G",
+      "name": "Trigger to hand-stop",
+      "group": "rifle",
+      "unit": "mm",
+      "value": 354,
+      "status": "measured",
+      "how_measured": "Trigger blade forward to the front face of the hand-stop.",
+      "typical_range": [
+        300,
+        480
+      ],
+      "accepted_range": [
+        200,
+        600
+      ],
+      "drives_design": true,
+      "drives": "Sets where the hand stop sits."
+    },
+    "AH": {
+      "letter": "H",
+      "name": "Trigger to front harness",
+      "group": "rifle",
+      "unit": "mm",
+      "value": 399,
+      "status": "measured",
+      "how_measured": "Trigger blade forward to the front harness connector.",
+      "typical_range": [
+        300,
+        560
+      ],
+      "accepted_range": [
+        150,
+        700
+      ],
+      "drives_design": true,
+      "drives": "Sets where the front harness anchor sits."
+    },
+    "AI": {
+      "letter": "J",
+      "name": "Trigger to rear harness",
+      "group": "rifle",
+      "unit": "mm",
+      "value": 240,
+      "status": "measured",
+      "how_measured": "Trigger blade back to the rear harness connector.",
+      "typical_range": [
+        100,
+        380
+      ],
+      "accepted_range": [
+        30,
+        500
+      ],
+      "drives_design": true,
+      "drives": "Sets where the rear harness anchor sits."
+    }
+  },
+  "rifle": {
+    "make_model": "Anschütz 1827 F Fortner",
+    "action_type": "straight_pull",
+    "action_type_other": null,
+    "action_model_serial": null,
+    "barrel_make": null,
+    "barrel_length_mm": null,
+    "barrel_diameter_action_mm": 22,
+    "barrel_diameter_muzzle_mm": null,
+    "barrel_profile": null,
+    "trigger_make_model": null,
+    "trigger_type": "two_stage",
+    "rear_sight": null,
+    "front_sight": null,
+    "snow_cover": "yes",
+    "current_stock": null,
+    "spare_mag_count": 4,
+    "spare_mag_location": "forend",
+    "harness": null,
+    "hand_stop_rail": null,
+    "sling_type": "larsen",
+    "standing_block_type": "palm_saddle",
+    "butt_type": "fork",
+    "weight_kg": 3.9
+  },
+  "cad_parameters": {
+    "handedness": {
+      "value": "left",
+      "unit": null,
+      "method": "direct",
+      "sources": [
+        "T"
+      ],
+      "note": "Fusion face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature.",
+      "fusion": "face_side"
+    },
+    "bolt_side": {
+      "value": "left",
+      "unit": null,
+      "method": "derived",
+      "sources": [
+        "T"
+      ],
+      "formula": "same side as T",
+      "note": "Fusion bolt_dir: +1 right, -1 left. Left and right-hand actions put the bolt on the shooting side, so it follows T.",
+      "fusion": "bolt_dir"
+    },
+    "mag_side": {
+      "value": "left",
+      "unit": null,
+      "method": "derived",
+      "sources": [
+        "T"
+      ],
+      "formula": "same side as T",
+      "note": "Fusion mag_side: +1 right, -1 left; the shooting-hand side, away from the cheek. The harness boss goes on the other side.",
+      "fusion": "mag_side"
+    },
+    "sling_type": {
+      "value": "larsen",
+      "unit": null,
+      "method": "rifle",
+      "sources": [
+        "rifle.sling_type"
+      ],
+      "note": "Fusion sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet.",
+      "fusion": "sling_type"
+    },
+    "standing_block_type": {
+      "value": "palm_saddle",
+      "unit": null,
+      "method": "rifle",
+      "sources": [
+        "rifle.standing_block_type"
+      ],
+      "note": "CAD standing_block_type: 1 slab, 2 palm saddle (default when null). Picks the standing block below its fixed mount; the block prints as its own part and slides onto the grip guard's rail.",
+      "fusion": "standing_block_type"
+    },
+    "butt_type": {
+      "value": "fork",
+      "unit": null,
+      "method": "rifle",
+      "sources": [
+        "rifle.butt_type"
+      ],
+      "note": "CAD butt_type: 1 skeleton, 2 swept fork (default when null). Picks the rear stock's shape; butt plate, hooks and comb are the same.",
+      "fusion": "butt_type"
+    },
+    "lop": {
+      "value": 359,
+      "unit": "mm",
+      "method": "direct",
+      "sources": [
+        "AA"
+      ],
+      "note": "Trigger blade to butt-plate centre; one value for prone and standing. The rear stock length follows it.",
+      "fusion": "lop = m_AA"
+    },
+    "cheek_to_eye": {
+      "value": 30,
+      "unit": "mm",
+      "method": "direct",
+      "sources": [
+        "P"
+      ],
+      "note": "Comb top = sight-line height above the bore minus this.",
+      "fusion": "cheek_to_eye = m_P"
+    },
+    "handstop_position": {
+      "value": 354,
+      "unit": "mm",
+      "method": "direct",
+      "sources": [
+        "AG"
+      ],
+      "ibu_constraint": "marking_surface",
+      "note": "Trigger blade to the hand-stop face.",
+      "fusion": "handstop_position = m_AG"
+    },
+    "prone_hand_length": {
+      "value": 84,
+      "unit": "mm",
+      "method": "direct",
+      "sources": [
+        "J"
+      ],
+      "note": "Hand width: the fore-end underside rises to the shallow hand zone this far behind the hand stop (belly_x1 = handstop_position - prone_hand_length).",
+      "fusion": "prone_hand_length = m_J"
+    },
+    "harness_front_position": {
+      "value": 399,
+      "unit": "mm",
+      "method": "direct",
+      "sources": [
+        "AH"
+      ],
+      "ibu_constraint": "marking_surface",
+      "note": "X of the harness T-slot boss (forward of the trigger is positive).",
+      "fusion": "harness_front_position = m_AH"
+    },
+    "harness_rear_position": {
+      "value": -240,
+      "unit": "mm",
+      "method": "derived",
+      "sources": [
+        "AI"
+      ],
+      "formula": "-AI",
+      "note": "X of the rear harness connector (behind the trigger, so negative).",
+      "fusion": "harness_rear_position = -m_AI"
+    },
+    "grip_circumference": {
+      "value": 131.9,
+      "unit": "mm",
+      "method": "derived",
+      "sources": [
+        "M"
+      ],
+      "formula": "pi * M",
+      "note": "Grip girth on the grip guard part. Depth = 40 mm x girth / 125.7 mm, width = 36 mm x girth / 125.7 mm; the front stays put and the grip grows toward the palm. Grip length is fixed at 100 mm in CAD (not fitted, exempt from the IBU 140 mm depth).",
+      "fusion": "grip_circumference = PI * m_M"
+    },
+    "grip_swell": {
+      "value": 5.5,
+      "unit": "mm",
+      "method": "derived",
+      "sources": [
+        "G"
+      ],
+      "formula": "G / 20",
+      "note": "Palm swell on the grip's back (starting rule).",
+      "fusion": "grip_swell = m_G / 20"
+    }
+  },
+  "ibu_constraints": [
+    {
+      "id": "forestock_depth",
+      "rule": "IBU MC 3.1.6.4 a",
+      "limit_mm": {
+        "max": 140
+      },
+      "text": "Forestock depth below the bore line, including magazine and trigger guard, at most 140 mm. The pistol grip is not counted.",
+      "affected_parameters": [
+        "standing_block_type",
+        "block_height",
+        "handstop_height",
+        "forend_depth"
+      ]
+    },
+    {
+      "id": "cheek_piece",
+      "rule": "IBU MC 3.1.6.4 b",
+      "limit_mm": {
+        "max": 40
+      },
+      "text": "Cheek piece thickness at most 40 mm.",
+      "affected_parameters": [
+        "comb_width"
+      ]
+    },
+    {
+      "id": "no_folding",
+      "rule": "IBU MC 3.1.6.4 c",
+      "text": "No folding stock; joints tool-only and rigid.",
+      "affected_parameters": []
+    },
+    {
+      "id": "trigger_guard",
+      "rule": "IBU MC 3.1.6.4 g",
+      "text": "Trigger guard closed and rigid.",
+      "affected_parameters": [
+        "guard_bottom"
+      ]
+    },
+    {
+      "id": "min_weight",
+      "rule": "IBU MC 3.1.6.4 i",
+      "limit_kg": {
+        "min": 3.5
+      },
+      "text": "Rifle at least 3.5 kg without magazines and ammunition (ballast pockets if short).",
+      "affected_parameters": []
+    },
+    {
+      "id": "marking_surface",
+      "rule": "IBU MC 3.1.6.4 l",
+      "limit_mm": {
+        "min_height": 40,
+        "start_from_trigger": 150
+      },
+      "text": "Flat marking surface at least 40 mm high on both sides, starting 150 mm in front of the trigger; no joint or bolt heads in it.",
+      "affected_parameters": [
+        "handstop_position",
+        "harness_front_position",
+        "front_split"
+      ]
+    },
+    {
+      "id": "sling_width",
+      "rule": "IBU MC (sling)",
+      "limit_mm": {
+        "max": 40
+      },
+      "text": "Sling at most 40 mm wide.",
+      "affected_parameters": [
+        "sling_type",
+        "sling_tab_w"
+      ]
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "unknown": [],
+    "missing": []
+  },
+  "photos": [],
+  "notes": "DEFAULT TEST RECORD, not a real athlete. 180 cm adult male, left-handed. Hand values scaled from ANSUR II (2012) male norms (hand length about 10.8% of stature, so about 194 mm; palm about 57% of that). Hand breadth norm is about 89 to 91 mm, held at 84 mm and grip diameter at 42 mm to stay inside the builder's supported range. Length of pull, hand stop and harness positions are mid-range adult biathlon values inside the builder's fit range.",
+  "sign_off": {
+    "confirmed": true,
+    "name": "Test Shooter",
+    "date": "2026-12-13"
+  }
+}

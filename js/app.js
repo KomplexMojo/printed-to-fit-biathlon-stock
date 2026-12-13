@@ -212,6 +212,7 @@ const VIEWS = {
       </div>
       <div class="row-actions">
         <label class="btn ghost file-btn">Open a saved fitting file<input type="file" accept="application/json,.json" data-act="import" hidden></label>
+        <button type="button" class="btn ghost" data-act="defaults" title="Fills every step with a made-up 180 cm left-handed shooter, for testing">Load defaults</button>
         ${installEvt ? '<button type="button" class="btn ghost" data-act="install">Install on this device</button>' : ""}
       </div></section>`;
   },
@@ -393,6 +394,18 @@ document.addEventListener("change", async (e) => {
   }
 });
 
+// Test record: a made-up 180 cm left-handed adult male inside the builder's fit range (samples/README.md).
+const DEFAULTS_URL = "samples/default-180cm-left.json";
+async function loadDefaults() {
+  if (draft.updated_at && !confirm("Replace what is entered on this device with the default test measurements?")) return;
+  try {
+    const res = await fetch(DEFAULTS_URL);
+    if (!res.ok) throw new Error();
+    const d = draftFromExport(await res.json());
+    d.step = 1; draft = d; touch(); render(); toast("Default test measurements loaded (180 cm, left-handed).");
+  } catch { toast("Could not load the default measurements."); }
+}
+
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button, [data-goto]");
   if (!b) return;
@@ -411,6 +424,7 @@ document.addEventListener("click", async (e) => {
     case "download": return download();
     case "share": return share();
     case "install": installEvt?.prompt(); installEvt = null; return;
+    case "defaults": return loadDefaults();
     case "reset":
       if (confirm("Start a new fitting? Everything entered on this device will be cleared.")) {
         await clearDraft(); draft = emptyDraft(); render();

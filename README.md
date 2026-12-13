@@ -74,6 +74,13 @@ the fitting file and send it themselves.
 `./deploy.sh` is an optional private copy on your own server (settings in a gitignored
 `deploy.env`, see the script header).
 
+## Default test record
+
+`samples/default-180cm-left.json` is a made-up fit record for a 180 cm left-handed adult male, for testing
+without typing every value. Load it from the welcome screen with **Load defaults** (or pick the file with **Open a saved fitting file**). Hand values
+come from ANSUR II male norms scaled to 180 cm; hand breadth and grip diameter are held inside the stock
+builder's supported range, and it passes `fit_range.py`. It is not anyone's real fit.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). Third-party packages: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Academic use only:
