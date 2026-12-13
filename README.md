@@ -21,9 +21,11 @@ measured, ranges, status (`measured` / `unknown` / `missing`) and `drives_design
 `cad_parameters` lists only what the athlete changes in the Fusion model (v1.1, print-design r49):
 `handedness` (face_side), `bolt_side` and `mag_side` (all three from the one shooting-side answer T; S follows T), `lop` (= AA), `cheek_to_eye` (P),
 `handstop_position` (AG), `harness_front_position` (AH), `harness_rear_position` (-AI),
-`grip_circumference` (pi x M), `grip_length` (J), `grip_swell` (G / 20) and `sling_type` (v1.3, print-design r59: `larsen` or
-`anschutz` from the rifle details; shapes the sling slot inside the hand stop), each with `value`, `unit`,
-`method`, `sources`, the Fusion parameter it feeds and any `formula`. Butt plate, hooks, block and
+`prone_hand_length` (J), `grip_circumference` (pi x M), `grip_swell` (G / 20), `sling_type` (v1.3, print-design r59: `larsen` or
+`anschutz` from the rifle details; shapes the sling slot inside the hand stop) and `standing_block_type` (v1.4, schema 1.3:
+`palm_saddle` or `slab` from the rifle details, CAD codes 2 and 1; null = palm saddle), each with `value`, `unit`,
+`method`, `sources`, the CAD parameter it feeds and any `formula`. v1.4 drops `grip_length`: the grip guard part has a fixed
+100 mm grip (print-design, Dec 2026), so J now only sets `prone_hand_length`. Butt plate, hooks, block mount, grip length and
 action inlet are fixed in CAD; their letters stay on the form for reference.
 `marking` carries the name and club debossed on the stock; the CAD build assigns the serial.
 `ibu_constraints` lists the rules the CAD model must check. The coordinate frame matches
@@ -31,6 +33,18 @@ the Fusion model (X forward from the trigger blade, Y up from the bore, +Z shoot
 
 Version rules: bump the minor version for added optional fields, the major for anything
 that breaks a reader. `draftFromExport` refuses other major versions.
+
+## Build my stock (stock maker's Mac only)
+
+When the stock builder service from print-design runs on this Mac
+(`designs/biathlon-stock/b123d/builder_service.py --install-service`, http://127.0.0.1:3940), the review step shows a
+**Build my stock** panel (v1.6): it shows the design's supported fit range with the athlete's values marked
+(`GET /range`), posts the record (without photos) to the service and shows each step with a progress bar. A record
+outside the range is refused before anything is built, with the reason in plain words. A finished build shows its 8
+rendered views, the advisory FEA strength summary (safety factor per load case; it does not block the export) and
+**Export for printing**, which copies the print files to the export drive only when pressed, after a confirm, and
+only for a build whose design checks pass. `js/builder.js`. On any other device the service does not answer and the panel stays
+hidden, so clients never see it. The service accepts requests only from this app's own origins.
 
 ## Develop
 

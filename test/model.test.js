@@ -43,7 +43,8 @@ test("complete sample is ready and validates against the schema", () => {
   assert.equal(doc.cad_parameters.bolt_side.value, "left");
   assert.equal(doc.cad_parameters.lop.value, Number(d.measurements.AA));
   assert.equal(doc.cad_parameters.harness_rear_position.value, -Number(d.measurements.AI));
-  assert.equal(doc.cad_parameters.grip_length.value, 85);
+  assert.equal(doc.cad_parameters.grip_length, undefined);          // fixed 100 mm in CAD (v1.4)
+  assert.equal(doc.cad_parameters.prone_hand_length.value, Number(d.measurements.J));
   assert.equal(doc.cad_parameters.grip_swell.value, 5.4);
   assert.equal(doc.cad_parameters.grip_circumference.value, Math.round(Math.PI * Number(d.measurements.M) * 10) / 10);
   assert.equal(doc.cad_parameters.mag_side.value, "left");          // default: shooting-hand side, away from the cheek
@@ -116,4 +117,27 @@ test("sling type goes to cad_parameters and validates", () => {
   assert.equal(doc.cad_parameters.sling_type.value, "anschutz");
   assert.equal(doc.cad_parameters.sling_type.fusion, "sling_type");
   assert.ok(validate(doc), JSON.stringify(validate.errors));
+});
+
+test("standing block type goes to cad_parameters and validates", () => {
+  const d = sample();
+  assert.equal(buildExport(d).cad_parameters.standing_block_type.value, null);   // null = CAD default (palm saddle)
+  d.rifle.standing_block_type = "slab";
+  const doc = buildExport(d, { includePhotos: false });
+  assert.equal(doc.cad_parameters.standing_block_type.value, "slab");
+  assert.equal(doc.cad_parameters.standing_block_type.fusion, "standing_block_type");
+  assert.ok(validate(doc), JSON.stringify(validate.errors));
+  d.rifle.standing_block_type = "fist_knob";
+  assert.ok(!validate(buildExport(d, { includePhotos: false })));
+});
+
+test("butt type goes to cad_parameters and validates", () => {
+  const d = sample();
+  assert.equal(buildExport(d).cad_parameters.butt_type.value, null);   // null = CAD default (swept fork)
+  d.rifle.butt_type = "skeleton";
+  const doc = buildExport(d, { includePhotos: false });
+  assert.equal(doc.cad_parameters.butt_type.value, "skeleton");
+  assert.ok(validate(doc), JSON.stringify(validate.errors));
+  d.rifle.butt_type = "thumbhole";
+  assert.ok(!validate(buildExport(d, { includePhotos: false })));
 });

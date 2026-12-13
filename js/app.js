@@ -2,6 +2,7 @@ import { STEPS, MEASUREMENTS, CLIENT_FIELDS, RIFLE_FIELDS, PHOTO_SLOTS, GROUPS, 
 import { BY_ID, emptyDraft, checkValue, crossChecks, report, buildExport, exportFileName, draftFromExport } from "./model.js";
 const ASKED = MEASUREMENTS.filter((m) => !m.derivedFrom);   // S follows T and is not asked
 import { loadDraft, saveDraft, clearDraft } from "./store.js";
+import * as B from "./builder.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -68,6 +69,57 @@ function render() {
   next.textContent = i === 0 ? (draft.updated_at ? "Continue" : "Start fitting") : i === STEPS.length - 2 ? "Review" : "Next";
   $("#footer-nav").hidden = false;
   if (step.kind === "measure") for (const id of step.ids) updateMsg(id);
+  if (step.kind === "review") builderShow();
+}
+
+// ------------------------------------------------------------------ stock builder (stock maker's Mac only)
+const builder = { up: false, st: null, busy: null, timer: null, range: null };
+async function builderShow() {
+  if (!builder.up) builder.up = !!(await B.probe());
+  if (!builder.up) return;
+  if (!builder.range) B.fetchRange().then((r) => { builder.range = r || { available: false }; builderPaint(); });
+  if (!builder.st && B.lastJob()) builder.st = await B.jobStatus(B.lastJob()).catch(() => (B.forgetJob(), null));
+  builderPaint();
+  builderPoll();
+}
+function builderPaint() {
+  const el = $("#builder");
+  if (!el) return;
+  el.hidden = false;
+  const values = {};
+  for (const [id, m] of Object.entries(buildExport(draft, { includePhotos: false }).measurements || {}))
+    if (typeof m?.value === "number") values[id] = m.value;
+  el.innerHTML = B.panelHTML(builder.st, report(draft).ready, builder.busy, { range: builder.range, values });
+}
+function builderPoll() {
+  clearTimeout(builder.timer);
+  const st = builder.st;
+  if (!st || !["queued", "running"].includes(st.state)) return;
+  builder.timer = setTimeout(async () => {
+    try { builder.st = await B.jobStatus(st.job); } catch (e) { toast(`Builder: ${e.message}`); }
+    builderPaint();
+    builderPoll();
+  }, 2000);
+}
+async function builderAct(act) {
+  try {
+    if (act === "start") {
+      const job = await B.startBuild(buildExport(draft, { includePhotos: false }));
+      builder.st = { job, state: "queued", progress: 0 };
+      builderPaint();
+      return builderPoll();
+    }
+    if (act === "export" && !confirm("Export this build's print files, renders and BUILD.md to the export drive now?")) return;
+    builder.busy = act;
+    builderPaint();
+    const r = await B.command(builder.st.job, act);
+    if (act === "export") toast(`Exported to ${r.exported}`);
+  } catch (e) {
+    toast(`Builder: ${e.message}`);
+  } finally {
+    builder.busy = null;
+    builderPaint();
+  }
 }
 
 function figureBlock(step) {
@@ -229,6 +281,7 @@ const VIEWS = {
           ${navigator.canShare ? `<button type="button" class="btn" data-act="share" ${r.ready && draft.consent && draft.signed_name.trim() ? "" : "disabled"}>Share…</button>` : ""}
           <button type="button" class="btn ghost" data-act="reset">Start a new fitting</button>
         </div>
+        <section class="builder" id="builder" hidden aria-live="polite"></section>
         <p class="hint" id="dl-hint">${r.ready ? (draft.consent && draft.signed_name.trim() ? "One JSON file, ready to email to your stock maker." : "Tick the box and type your name to download.") : "Fix the items above to download."}</p>
       </div>`;
   },
@@ -353,6 +406,7 @@ document.addEventListener("click", async (e) => {
   if (b.dataset.rmphoto) { delete draft.photos[b.dataset.rmphoto]; touch(); render(); return; }
   if (b.dataset.zoom) return openZoom(b.dataset.zoom, b.querySelector("img")?.alt);
   if (b.dataset.jump) { const [w, k] = b.dataset.jump.split(":"); return jumpTo(w, k); }
+  if (b.dataset.build) return builderAct(b.dataset.build);
   switch (b.dataset.act) {
     case "download": return download();
     case "share": return share();

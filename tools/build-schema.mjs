@@ -29,6 +29,13 @@ const measurement = (m) => ({
   },
 });
 
+// Switches taken from a rifle-details choice (sling_type, standing_block_type, butt_type) allow that choice's keys.
+const rifleEnum = (p) => {
+  if (p.method !== "rifle") return null;
+  const f = RIFLE_FIELDS.find((x) => `rifle.${x.key}` === p.sources[0]);
+  return f?.options ? { enum: [...f.options.map(([k]) => k), null] } : null;
+};
+
 const rifleProp = (f) => {
   if (f.type === "number") return { ...nullable("number"), title: f.label, ...(f.unit ? { description: `Unit: ${f.unit}` } : {}), minimum: f.limits[0], maximum: f.limits[1] };
   if (f.type === "choice") return { enum: [...f.options.map(([k]) => k), null], title: f.label, description: f.options.map(([k, l]) => `${k} = ${l}`).join("; ") };
@@ -85,7 +92,7 @@ const schema = {
         description: [p.note, p.formula && `Formula: ${p.formula}`].filter(Boolean).join(" "),
         required: ["value", "unit", "method", "sources"],
         properties: {
-          value: p.unit ? { type: ["number", "null"] } : p.param === "sling_type" ? { enum: ["larsen", "anschutz", null] } : { enum: ["left", "right", null] },
+          value: p.unit ? { type: ["number", "null"] } : rifleEnum(p) ?? { enum: ["left", "right", null] },
           unit: { const: p.unit },
           method: { const: p.method },
           sources: { type: "array", items: { type: "string" } },

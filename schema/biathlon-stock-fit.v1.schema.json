@@ -1223,6 +1223,24 @@
           "title": "Sling",
           "description": "larsen = Larsen; anschutz = Anschütz"
         },
+        "standing_block_type": {
+          "enum": [
+            "palm_saddle",
+            "slab",
+            null
+          ],
+          "title": "Standing block",
+          "description": "palm_saddle = Palm saddle; slab = Slab"
+        },
+        "butt_type": {
+          "enum": [
+            "fork",
+            "skeleton",
+            null
+          ],
+          "title": "Butt",
+          "description": "fork = Swept fork; skeleton = Skeleton"
+        },
         "weight_kg": {
           "type": [
             "number",
@@ -1390,6 +1408,96 @@
               "enum": [
                 "larsen",
                 "anschutz",
+                null
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "method": {
+              "const": "rifle"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "standing_block_type": {
+          "type": "object",
+          "title": "standing_block_type",
+          "description": "CAD standing_block_type: 1 slab, 2 palm saddle (default when null). Picks the standing block below its fixed mount; the block prints as its own part and slides onto the grip guard's rail.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "palm_saddle",
+                "slab",
+                null
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "method": {
+              "const": "rifle"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formula": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "ibu_constraint": {
+              "type": "string"
+            },
+            "fusion": {
+              "type": "string",
+              "description": "Fusion user parameter it feeds"
+            }
+          }
+        },
+        "butt_type": {
+          "type": "object",
+          "title": "butt_type",
+          "description": "CAD butt_type: 1 skeleton, 2 swept fork (default when null). Picks the rear stock's shape; butt plate, hooks and comb are the same.",
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "fork",
+                "skeleton",
                 null
               ]
             },
@@ -1687,7 +1795,7 @@
         "grip_circumference": {
           "type": "object",
           "title": "grip_circumference",
-          "description": "Grip girth; grip depth and width scale with it. Formula: pi * M",
+          "description": "Grip girth on the grip guard part. Depth = 40 mm x girth / 125.7 mm, width = 36 mm x girth / 125.7 mm; the front stays put and the grip grows toward the palm. Grip length is fixed at 100 mm in CAD (not fitted, exempt from the IBU 140 mm depth). Formula: pi * M",
           "required": [
             "value",
             "unit",
@@ -1706,50 +1814,6 @@
             },
             "method": {
               "const": "derived"
-            },
-            "sources": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "formula": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
-            },
-            "ibu_constraint": {
-              "type": "string"
-            },
-            "fusion": {
-              "type": "string",
-              "description": "Fusion user parameter it feeds"
-            }
-          }
-        },
-        "grip_length": {
-          "type": "object",
-          "title": "grip_length",
-          "description": "Grip top to bottom = hand breadth; the IBU 140 mm depth caps it.",
-          "required": [
-            "value",
-            "unit",
-            "method",
-            "sources"
-          ],
-          "properties": {
-            "value": {
-              "type": [
-                "number",
-                "null"
-              ]
-            },
-            "unit": {
-              "const": "mm"
-            },
-            "method": {
-              "const": "direct"
             },
             "sources": {
               "type": "array",

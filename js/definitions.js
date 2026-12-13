@@ -9,8 +9,8 @@
 //   limits:  [lo, hi]  outside -> error (almost certainly a typo or wrong unit)
 
 export const SCHEMA_ID = "biathlon-stock-fit";
-export const SCHEMA_VERSION = "1.2.0";
-export const APP_VERSION = "1.3.0";
+export const SCHEMA_VERSION = "1.4.0";
+export const APP_VERSION = "1.6.0";
 
 export const MEASUREMENTS = [
   // ---- Body ----
@@ -21,7 +21,7 @@ export const MEASUREMENTS = [
     how: "Same side as T: your aiming eye always matches your trigger hand." },
   { id: "G", letter: "B", name: "Palm length", drives: "Sets the palm swell on the back of the grip.", group: "hand", unit: "mm", typical: [90, 125], limits: [60, 160],
     how: "Wrist crease to the crease at the base of the middle finger." },
-  { id: "J", letter: "C", name: "Hand breadth", drives: "Sets the length of the pistol grip and where the fore-end rises behind the hand stop.", group: "hand", unit: "mm", typical: [70, 100], limits: [50, 130],
+  { id: "J", letter: "C", name: "Hand breadth", drives: "Sets where the fore-end rises behind the hand stop.", group: "hand", unit: "mm", typical: [70, 100], limits: [50, 130],
     how: "Across the knuckles, index to little finger, fingers together (caliper or ruler)." },
   { id: "M", letter: "D", name: "Grip diameter", drives: "Sets the girth of the pistol grip.", group: "hand", unit: "mm", typical: [30, 48], limits: [20, 65],
     how: "Largest tube or dowel you can wrap with fingertips just touching the palm." },
@@ -72,6 +72,10 @@ export const RIFLE_FIELDS = [
   { key: "hand_stop_rail", label: "Hand-stop and rail model", type: "text" },
   { key: "sling_type", label: "Sling", type: "choice", options: [["larsen", "Larsen"], ["anschutz", "Anschütz"]],
     hint: "Your sling's end tab slides into a slot inside the hand stop. We shape the slot for this sling's tab and brass eyelet." },
+  { key: "standing_block_type", label: "Standing block", type: "choice", options: [["palm_saddle", "Palm saddle"], ["slab", "Slab"]],
+    hint: "The block under the action that rests on your palm when standing. Palm saddle: deeper, wider at the bottom with a shallow dish for the palm (our default). Slab: a narrow, flat block like the factory stock." },
+  { key: "butt_type", label: "Butt", type: "choice", options: [["fork", "Swept fork"], ["skeleton", "Skeleton"]],
+    hint: "The rear of the stock behind your cheek. Swept fork: a solid core that opens into a fork with one teardrop window (our default). Skeleton: one thickness opened by two windows." },
   { key: "weight_kg", label: "Rifle weight today", type: "number", unit: "kg", typical: [2.8, 5.2], limits: [2, 7], step: 0.01,
     hint: "Ready to shoot, without magazines." },
 ];
@@ -124,8 +128,8 @@ export const CROSS_CHECKS = [
 // IBU limits that the CAD model checks (Material Catalogue references from the stock brief).
 export const IBU_CONSTRAINTS = [
   { id: "forestock_depth", rule: "IBU MC 3.1.6.4 a", limit_mm: { max: 140 },
-    text: "Forestock depth below the bore line, including magazine and trigger guard, at most 140 mm.",
-    affected_parameters: ["grip_length", "block_height", "handstop_height", "forend_depth"] },
+    text: "Forestock depth below the bore line, including magazine and trigger guard, at most 140 mm. The pistol grip is not counted.",
+    affected_parameters: ["standing_block_type", "block_height", "handstop_height", "forend_depth"] },
   { id: "cheek_piece", rule: "IBU MC 3.1.6.4 b", limit_mm: { max: 40 },
     text: "Cheek piece thickness at most 40 mm.", affected_parameters: ["comb_width"] },
   { id: "no_folding", rule: "IBU MC 3.1.6.4 c", text: "No folding stock; joints tool-only and rigid.", affected_parameters: [] },
@@ -140,8 +144,8 @@ export const IBU_CONSTRAINTS = [
 
 // CAD parameter mapping onto print-design designs/biathlon-stock/fusion (stock_params.py REGISTRY,
 // fusion_build_demo.py DEMO_PARAMS). Only what the athlete changes is listed (HANDOFF "Decided"):
-// stock length, cheek height, hand stop, harness positions, spare-mag side, the grip and the sling type.
-// Everything else (butt plate, hooks, block, action inlet) is a fixed dimension in CAD.
+// stock length, cheek height, hand stop, harness positions, spare-mag side, the grip girth and swell, the sling type
+// and the standing block variant. Everything else (butt plate, hooks, block mount, grip length, action inlet) is fixed in CAD.
 // method: "direct"  value = the measurement as given
 //         "derived" value = formula of measurements (formula given as text and computed here)
 //         "rifle"   value from the rifle details
@@ -161,6 +165,12 @@ export const CAD_PARAMETERS = [
   { param: "sling_type", unit: null, sources: ["rifle.sling_type"], method: "rifle", fusion: "sling_type",
     compute: (m, r) => r?.sling_type ?? null,
     note: "Fusion sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet." },
+  { param: "standing_block_type", unit: null, sources: ["rifle.standing_block_type"], method: "rifle", fusion: "standing_block_type",
+    compute: (m, r) => r?.standing_block_type ?? null,
+    note: "CAD standing_block_type: 1 slab, 2 palm saddle (default when null). Picks the standing block below its fixed mount; the block prints as its own part and slides onto the grip guard's rail." },
+  { param: "butt_type", unit: null, sources: ["rifle.butt_type"], method: "rifle", fusion: "butt_type",
+    compute: (m, r) => r?.butt_type ?? null,
+    note: "CAD butt_type: 1 skeleton, 2 swept fork (default when null). Picks the rear stock's shape; butt plate, hooks and comb are the same." },
   { param: "lop", unit: "mm", sources: ["AA"], method: "direct", fusion: "lop = m_AA",
     compute: (m) => m.AA ?? null,
     note: "Trigger blade to butt-plate centre; one value for prone and standing. The rear stock length follows it." },
@@ -175,9 +185,7 @@ export const CAD_PARAMETERS = [
   { param: "harness_rear_position", unit: "mm", sources: ["AI"], method: "derived", formula: "-AI", fusion: "harness_rear_position = -m_AI",
     compute: (m) => (m.AI != null ? -m.AI : null), note: "X of the rear harness connector (behind the trigger, so negative)." },
   { param: "grip_circumference", unit: "mm", sources: ["M"], method: "derived", formula: "pi * M", fusion: "grip_circumference = PI * m_M",
-    compute: (m) => (m.M ? round1(Math.PI * m.M) : null), note: "Grip girth; grip depth and width scale with it." },
-  { param: "grip_length", unit: "mm", sources: ["J"], method: "direct", fusion: "grip_length = m_J",
-    compute: (m) => m.J ?? null, ibu: "forestock_depth", note: "Grip top to bottom = hand breadth; the IBU 140 mm depth caps it." },
+    compute: (m) => (m.M ? round1(Math.PI * m.M) : null), note: "Grip girth on the grip guard part. Depth = 40 mm x girth / 125.7 mm, width = 36 mm x girth / 125.7 mm; the front stays put and the grip grows toward the palm. Grip length is fixed at 100 mm in CAD (not fitted, exempt from the IBU 140 mm depth)." },
   { param: "grip_swell", unit: "mm", sources: ["G"], method: "derived", formula: "G / 20", fusion: "grip_swell = m_G / 20",
     compute: (m) => (m.G ? round1(m.G / 20) : null), note: "Palm swell on the grip's back (starting rule)." },
 ];
