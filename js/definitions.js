@@ -119,6 +119,7 @@ export const STEPS = [
   { id: "rifle-details", title: "Rifle details", kind: "rifle" },
   { id: "photos", title: "Photos and notes", kind: "photos" },
   { id: "review", title: "Review and send", kind: "review" },
+  { id: "parts", title: "Purchase parts", kind: "parts" },
 ];
 
 // Cross-field checks: return a message when something looks inconsistent (warning only).

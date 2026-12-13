@@ -3,6 +3,11 @@ import { BY_ID, emptyDraft, checkValue, crossChecks, report, buildExport, export
 const ASKED = MEASUREMENTS.filter((m) => !m.derivedFrom);   // S follows T and is not asked
 import { loadDraft, saveDraft, clearDraft } from "./store.js";
 import * as B from "./builder.js";
+import { PARTS_GROUPS, PARTS_TOOLS, PARTS_REUSED, PARTS_CHECKED } from "./parts.js";
+
+// Purchase-parts ticks live on this device only; they are not part of the fitting file.
+const GOT_KEY = "biathlon-fit-parts-got";
+const gotParts = () => { try { return JSON.parse(localStorage.getItem(GOT_KEY)) || {}; } catch { return {}; } };
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -40,6 +45,11 @@ function stepStatus(step) {
   }
   if (step.kind === "rifle") return String(draft.rifle.make_model ?? "").trim() ? "done" : "todo";
   if (step.kind === "photos") return Object.keys(draft.photos).length ? "done" : "todo";
+  if (step.kind === "parts") {
+    const got = gotParts(), ids = PARTS_GROUPS.flatMap((g) => g.items.map((x) => x.id));
+    const n = ids.filter((id) => got[id]).length;
+    return n === ids.length ? "done" : n ? "partial" : "todo";
+  }
   return "todo";
 }
 
@@ -65,8 +75,9 @@ function render() {
   view.dataset.kind = step.kind;
   $("#nav-back").hidden = i === 0;
   const next = $("#nav-next");
-  next.hidden = step.kind === "review";
-  next.textContent = i === 0 ? (draft.updated_at ? "Continue" : "Start fitting") : i === STEPS.length - 2 ? "Review" : "Next";
+  next.hidden = i === STEPS.length - 1;
+  const upcoming = STEPS[i + 1]?.kind;
+  next.textContent = i === 0 ? (draft.updated_at ? "Continue" : "Start fitting") : upcoming === "review" ? "Review" : upcoming === "parts" ? "Purchase parts" : "Next";
   $("#footer-nav").hidden = false;
   if (step.kind === "measure") for (const id of step.ids) updateMsg(id);
   if (step.kind === "review") builderShow();
@@ -288,6 +299,34 @@ const VIEWS = {
   },
 };
 
+VIEWS.parts = (step) => {
+  const n = STEPS.indexOf(step), got = gotParts();
+  const link = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+  const groups = PARTS_GROUPS.map((g) => `<section class="parts-group">
+      <h3>${esc(g.title)} <span class="where">${esc(g.where)}</span></h3>
+      <p class="hint">${esc(g.note)}</p>
+      <div class="parts-scroll"><table class="parts-table">
+        <thead><tr><th class="got"><span class="sr-only">Got it</span></th><th>Part</th><th>Per stock</th><th>Used for</th><th>Buy</th></tr></thead>
+        <tbody>${g.items.map((x) => `<tr class="${got[x.id] ? "is-got" : ""}">
+          <td class="got"><input type="checkbox" data-got="${x.id}" ${got[x.id] ? "checked" : ""} aria-label="Got ${esc(x.part)} ${esc(x.size)}"></td>
+          <td><strong>${esc(x.part)}</strong><span class="size">${esc(x.size)}</span>${x.warn ? `<span class="pwarn">${esc(x.warn)}</span>` : ""}</td>
+          <td class="need">${esc(x.need)}</td>
+          <td>${esc(x.use)}</td>
+          <td>${link(x.url, x.buy)}${x.alt ? `<br>${link(x.alt.url, x.alt.label)}` : ""}</td></tr>`).join("")}</tbody>
+      </table></div>
+      ${g.total ? `<p class="parts-total">${esc(g.total)}</p>` : ""}</section>`).join("");
+  return `<header class="vh"><p class="eyebrow">Step ${n}</p><h2>${esc(step.title)}</h2>
+      <p class="intro">Everything to buy for one stock, apart from the printed parts. Tick each one off as you get it (saved on this device).
+      Parts list as of ${esc(PARTS_CHECKED)}.</p></header>
+      <div class="callout"><strong>Prices.</strong> Amazon.ca prices are not checked; pick the listed variant on the page. Filament prices are the Bambu Lab sale prices seen on ${esc(PARTS_CHECKED)}.</div>
+      ${groups}
+      <div class="cards3 parts-extra">
+        <div class="mini"><h3>Tools</h3><ul>${PARTS_TOOLS.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div class="mini"><h3>Moved over from your rifle</h3><ul>${PARTS_REUSED.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div class="mini"><h3>Printing it</h3><ul><li>No suitable printer? <a href="print-services.html">Online printing services</a></li></ul></div>
+      </div>`;
+};
+
 // ------------------------------------------------------------------ navigation
 function go(i) {
   draft.step = Math.max(0, Math.min(STEPS.length - 1, i));
@@ -389,6 +428,12 @@ document.addEventListener("change", async (e) => {
       const d = draftFromExport(JSON.parse(await file.text()));
       d.step = 1; draft = d; touch(); render(); toast("Fitting file loaded.");
     } catch (err) { toast(err.message || "Could not read that file."); }
+  } else if (t.dataset.got) {
+    const got = gotParts();
+    if (t.checked) got[t.dataset.got] = true; else delete got[t.dataset.got];
+    try { localStorage.setItem(GOT_KEY, JSON.stringify(got)); } catch {}
+    t.closest("tr")?.classList.toggle("is-got", t.checked);
+    refreshNav();
   } else if (t.hasAttribute("data-consent")) {
     draft.consent = t.checked; touch(); refreshReviewButtons();
   }
@@ -468,7 +513,7 @@ document.addEventListener("keydown", (e) => {
     const inputs = [...document.querySelectorAll("#view input[type=text]:not(:disabled), #view input[type=email], #view input[type=tel], #view input[type=date]")];
     const k = inputs.indexOf(e.target);
     if (k >= 0 && k < inputs.length - 1) { e.preventDefault(); inputs[k + 1].focus(); }
-    else if (STEPS[draft.step].kind !== "review") { e.preventDefault(); go(draft.step + 1); }
+    else if (!["review", "parts"].includes(STEPS[draft.step].kind)) { e.preventDefault(); go(draft.step + 1); }
   }
 });
 

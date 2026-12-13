@@ -267,3 +267,23 @@ dialog#zoom::backdrop { background: rgba(15, 23, 42, .6); }
 .build-table th, .build-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line-2); }
 .build-table .in { color: #15803d; } .build-table .out { color: #b91c1c; font-weight: 600; }
 .build-range { margin-top: 12px; } .build-range summary { cursor: pointer; font-weight: 600; font-size: 14.5px; }
+
+/* Purchase parts step */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.parts-group { margin-top: 22px; }
+.parts-group h3 { margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.parts-group h3 .where { font-size: 13px; font-weight: 500; color: var(--muted); }
+.parts-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; }
+.parts-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+.parts-table th, .parts-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line-2); }
+.parts-table thead th { background: #f8fafc; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.parts-table tbody tr:last-child td { border-bottom: 0; }
+.parts-table td.got, .parts-table th.got { width: 34px; }
+.parts-table td.got input { width: 18px; height: 18px; accent-color: var(--ok); }
+.parts-table .size { display: block; color: var(--ink-2); }
+.parts-table .pwarn { display: block; color: var(--warn); font-size: 13px; margin-top: 2px; }
+.parts-table td.need { white-space: nowrap; font-weight: 600; }
+.parts-table tr.is-got td:not(.got) { color: var(--muted); }
+.parts-table tr.is-got strong { text-decoration: line-through; }
+.parts-total { margin: 8px 2px 0; font-size: 14.5px; font-weight: 600; }
+.parts-extra { margin-top: 22px; }

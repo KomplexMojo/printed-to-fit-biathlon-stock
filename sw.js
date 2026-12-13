@@ -4,7 +4,7 @@ const BUILD = "dev";
 const CACHE = `biathlon-fit-${BUILD}`;
 const ASSETS = [
   "./", "licences.html", "print-services.html", "css/app.css", "manifest.webmanifest",
-  "js/app.js", "js/builder.js", "js/config.js", "js/definitions.js", "js/disclaimer.js", "js/model.js", "js/store.js",
+  "js/app.js", "js/builder.js", "js/config.js", "js/definitions.js", "js/disclaimer.js", "js/model.js", "js/parts.js", "js/store.js",
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
   "img/fig1-standing-front.svg", "img/fig2a-side-arm-bent.svg", "img/fig2b-shoulder-pocket.svg",
   "img/fig3-hand.svg", "img/fig4-head.svg", "img/fig5-prone.svg", "img/fig6-standing.svg", "img/fig7-rifle.svg",
