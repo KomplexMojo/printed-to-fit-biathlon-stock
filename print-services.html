@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Online printing services · Biathlon stock fitting</title>
+  <meta name="description" content="Online 3D printing services that print engineering materials such as carbon-fibre nylon and ASA.">
+  <meta name="theme-color" content="#1e293b">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .lic { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+    .lic h1 { font-size: 26px; letter-spacing: -.01em; margin: 6px 0 6px; }
+    .lic h2 { font-size: 18px; margin: 36px 0 4px; }
+    .lic .lede { color: var(--ink-2); margin: 0 0 14px; max-width: 70ch; }
+    .lic .back { font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 600; }
+    .lic .disclaimer { background: var(--warn-soft); border: 1px solid #fde68a; border-radius: var(--radius); padding: 12px 14px; font-size: 14px; color: var(--ink-2); max-width: 80ch; }
+    .lic .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; margin: 14px 0 0; color: var(--ink-2); }
+    .lic .sub { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+    .lic table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; font-size: 14px; }
+    .lic th, .lic td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line-2); }
+    .lic th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #fafbfc; font-weight: 600; }
+    .lic tr:last-child td { border-bottom: 0; }
+    .lic td.ok { width: 34px; text-align: center; font-size: 17px; line-height: 1.3; }
+    .lic .yes { color: var(--ok); font-weight: 700; }
+    .lic .flag { color: var(--warn); font-weight: 700; }
+    .lic .tool { font-weight: 650; }
+    .lic .use { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .lic a { color: var(--accent-2); word-break: break-word; }
+    .lic code { font-size: 12.5px; background: var(--line-2); padding: 1px 4px; border-radius: 4px; }
+    .lic .spdx { font-weight: 600; }
+    .lic th:nth-child(2) { width: 17%; } .lic th:nth-child(3) { width: 13%; } .lic th:nth-child(4) { width: 22%; } .lic th:nth-child(5) { width: 14%; }
+    .lic .actions li { margin: 6px 0; max-width: 80ch; }
+    @media (max-width: 860px) {
+      .lic table, .lic tbody, .lic tr, .lic td { display: block; width: 100%; }
+      .lic thead { display: none; }
+      .lic tr { border-bottom: 1px solid var(--line); padding: 8px 0; position: relative; }
+      .lic td { border: 0; padding: 3px 12px 3px 46px; }
+      .lic td.ok { position: absolute; left: 6px; top: 10px; width: 34px; padding: 0; }
+    }
+    .lic table { table-layout: fixed; } .lic th:nth-child(1) { width: 40px; }
+    @media (max-width: 860px) { .lic table { table-layout: auto; } }
+    .lic .danger { background: var(--err-soft); border: 1px solid #fecaca; border-left: 5px solid var(--err); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0 18px; font-size: 14.5px; color: var(--ink-2); max-width: 90ch; }
+    .lic .danger strong { display: block; color: var(--err); font-size: 16px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+<main class="lic" id="main">
+  <a class="back" href="licences.html">‹ Tools and licences</a> · <a class="back" href="./">Back to the fitting</a>
+  <h1>Online printing services</h1>
+  <div class="danger" role="note">
+    <strong>Academic use only. Any real use is at your own risk.</strong>
+    This stock design is shared for study and research. It has not been tested, certified or approved for use on a real
+    rifle. A printed stock can crack, break or come loose, which could injure you or someone near you and damage an action,
+    barrel and sights worth around US$6,000. The design, files, app and every estimate on this site come with no warranty
+    of any kind, and the authors accept no liability for injury, loss or damage. Have a qualified gunsmith inspect any stock
+    before it goes on a rifle. This is plain-language guidance, not legal advice; have a lawyer review it before relying on it.
+  </div>
+  <p class="lede">No printer, or no carbon-fibre setup? These services print the engineering materials the stock is designed for:
+    carbon-fibre nylon (PAHT-CF or another PA-CF) for the stock parts and ASA for the small accessories. Upload the print files
+    from your build and follow the print guide that comes with them.</p>
+  <p class="disclaimer"><strong>Independent list.</strong> We have no link with any of these services and earn nothing from
+    them. Materials and shipping were checked against each service's own site in December 2026 and change often, so confirm
+    the material, bed size and delivery to your country in the quote.</p>
+  <div class="legend">
+    <span><span class="yes">✓</span> Offers a suitable material and ships to Canada.</span>
+    <span><span class="flag">⚠</span> Usable, with a limit noted.</span>
+  </div>
+
+  <h2>What to ask for</h2>
+  <ol class="actions">
+    <li><strong>Material:</strong> PAHT-CF, or another carbon-fibre nylon (PA12-CF, PA6-CF), for the main body, forestock, rear
+      stock, grip guard, hand stop and standing block. ASA for the bolt caps and plug.</li>
+    <li><strong>Size:</strong> the largest parts are the main body (335 × 214 × 50 mm), rear stock (315 mm tall) and forestock
+      (279 mm tall). The printer bed must fit them in the orientation set in the print files.</li>
+    <li><strong>Orientation and supports:</strong> keep the orientation in the 3MF files. Supports only where the print guide
+      allows them, never on visible faces.</li>
+    <li><strong>Strength:</strong> solid or high-infill walls as set in the print guide. Powder nylon (SLS or MJF PA12) is a
+      different material: check the strength results before using it for the main body.</li>
+  </ol>
+
+  <h2>Services</h2>
+  <table>
+    <thead><tr><th></th><th>Service</th><th>Website</th><th>Materials</th><th>Canada</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">3D Printing Canada<span class="use">Hamilton, Ontario</span></td>
+        <td><a href="https://3dprintingcanada.com/pages/3d-printing-services">3dprintingcanada.com</a></td>
+        <td>ASA, nylon, carbon fibre filaments<span class="use">FDM, request a quote</span></td>
+        <td class="spdx">Yes, made in Canada</td>
+        <td>The only Canadian shop here. Ask for a carbon-fibre nylon (PA-CF or PAHT-CF) and a bed that fits the 335 mm main body.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Protolabs Network (Hubs)<span class="use">Netherlands / US network of shops</span></td>
+        <td><a href="https://www.hubs.com/3d-printing/canada/">hubs.com</a></td>
+        <td>FDM: ABS, PLA, PETG, ULTEM, nylon. SLS and MJF: PA12, glass-filled PA12<span class="use">FDM, SLS, MJF; instant online quote</span></td>
+        <td class="spdx">Yes, quote includes shipping and customs</td>
+        <td>Easiest way to get a firm price to Canada. Carbon-fibre nylon in FDM is not listed as standard; ask for it in the quote notes.</td></tr>
+      <tr><td class="ok flag">⚠</td>
+        <td class="tool">Protolabs<span class="use">US</span></td>
+        <td><a href="https://protolabs.com/services/3d-printing/locations/canada">protolabs.com</a></td>
+        <td>PA12, glass-filled PA12 and other industrial powders<span class="use">SLS, MJF; instant online quote</span></td>
+        <td class="spdx">Yes, from 1 day</td>
+        <td>Good quality and fast, but powder nylon, not PAHT-CF. The strength check assumed printed PAHT-CF, so rerun it for the material before trusting a powder part.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Craftcloud (All3DP)<span class="use">Marketplace that compares many shops</span></td>
+        <td><a href="https://craftcloud3d.com/en/material-guide/material-group/composites">craftcloud3d.com</a></td>
+        <td>Carbon-fibre nylon, carbon-fibre ASA, ASA, many more<span class="use">FDM, SLS, MJF and others; compares quotes</span></td>
+        <td class="spdx">International; confirm at checkout</td>
+        <td>Best for comparing prices for PA-CF and ASA-CF across shops in one upload.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">3DEXPERIENCE Make<span class="use">Dassault Systèmes marketplace</span></td>
+        <td><a href="https://www.3ds.com/make/service/3d-printing-service/canada">3ds.com/make</a></td>
+        <td>PA12, ABS, composites such as carbon-fibre ABS<span class="use">FDM, SLS, MJF; quotes from listed shops</span></td>
+        <td class="spdx">Canada page; shops vary</td>
+        <td>Another marketplace with Canadian shops listed. Check which shop runs carbon-fibre nylon.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">PCBWay<span class="use">Shenzhen, China</span></td>
+        <td><a href="https://www.pcbway.com/rapid-prototyping/3d-printing/plastic/">pcbway.com</a></td>
+        <td>PA6-CF, ASA-CF, ASA, PPS-CF, PETG<span class="use">FDM; online quote</span></td>
+        <td class="spdx">Yes, international courier; duties may apply</td>
+        <td>Wide range of fibre-filled filaments at low prices. PA6-CF warps more than PAHT-CF on big parts, so ask for PAHT-CF or PA12-CF if they have it.</td></tr>
+      <tr><td class="ok flag">⚠</td>
+        <td class="tool">JLC3DP<span class="use">Shenzhen, China</span></td>
+        <td><a href="https://jlc3dp.com/help/article/PA12-CF-Plastic">jlc3dp.com</a></td>
+        <td>PA12-CF, ASA, PETG, PPA-CF<span class="use">FDM; online quote</span></td>
+        <td class="spdx">Yes, international courier; duties may apply</td>
+        <td>PA12-CF is cheap, but the FDM build volume is 250 mm, so only the small parts fit (hand stop, grip guard, standing block). The main body, forestock and rear stock are 280 to 335 mm.</td></tr>
+      <tr><td class="ok flag">⚠</td>
+        <td class="tool">Xometry<span class="use">US</span></td>
+        <td><a href="https://www.xometry.com/fused-deposition-modeling-fdm/">xometry.com</a></td>
+        <td>FDM: ASA, Nylon 12. SLS: Nylon 12 CF<span class="use">FDM, SLS; instant online quote</span></td>
+        <td class="spdx">Not confirmed; check at checkout</td>
+        <td>Carbon-fibre nylon is SLS only here. Free shipping is US only.</td></tr>
+      <tr><td class="ok flag">⚠</td>
+        <td class="tool">Stratasys Direct<span class="use">US</span></td>
+        <td><a href="https://www.stratasys.com/en/stratasysdirect/resources/articles/fdm-nylon-12cf/">stratasys.com</a></td>
+        <td>FDM Nylon 12CF (35 % carbon fibre), ASA<span class="use">Industrial FDM</span></td>
+        <td class="spdx">Not confirmed; ask</td>
+        <td>Industrial printers with a large bed, closest to a final-part material. Expect a higher price.</td></tr>
+      <tr><td class="ok flag">⚠</td>
+        <td class="tool">Shapeways<span class="use">US / Netherlands</span></td>
+        <td><a href="https://www.shapeways.com/materials/ppa-cf">shapeways.com</a></td>
+        <td>PPA-CF and other engineering materials<span class="use">Several processes</span></td>
+        <td class="spdx">Not confirmed; check at checkout</td>
+        <td>PPA-CF is stiffer and more heat resistant than PAHT-CF; fine for the stock if the size fits.</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

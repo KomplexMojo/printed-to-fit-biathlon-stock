@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tools and licences · Biathlon stock fitting</title>
+  <meta name="description" content="The open-source tools behind the made-to-measure biathlon stock, their owners and licences.">
+  <meta name="theme-color" content="#1e293b">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .lic { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+    .lic h1 { font-size: 26px; letter-spacing: -.01em; margin: 6px 0 6px; }
+    .lic h2 { font-size: 18px; margin: 36px 0 4px; }
+    .lic .lede { color: var(--ink-2); margin: 0 0 14px; max-width: 70ch; }
+    .lic .back { font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 600; }
+    .lic .disclaimer { background: var(--warn-soft); border: 1px solid #fde68a; border-radius: var(--radius); padding: 12px 14px; font-size: 14px; color: var(--ink-2); max-width: 80ch; }
+    .lic .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; margin: 14px 0 0; color: var(--ink-2); }
+    .lic .sub { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+    .lic table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; font-size: 14px; }
+    .lic th, .lic td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line-2); }
+    .lic th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #fafbfc; font-weight: 600; }
+    .lic tr:last-child td { border-bottom: 0; }
+    .lic td.ok { width: 34px; text-align: center; font-size: 17px; line-height: 1.3; }
+    .lic .yes { color: var(--ok); font-weight: 700; }
+    .lic .flag { color: var(--warn); font-weight: 700; }
+    .lic .tool { font-weight: 650; }
+    .lic .use { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .lic a { color: var(--accent-2); word-break: break-word; }
+    .lic code { font-size: 12.5px; background: var(--line-2); padding: 1px 4px; border-radius: 4px; }
+    .lic .spdx { font-weight: 600; }
+    .lic th:nth-child(2) { width: 21%; } .lic th:nth-child(3) { width: 25%; } .lic th:nth-child(4) { width: 15%; }
+    .lic .actions li { margin: 6px 0; max-width: 80ch; }
+    @media (max-width: 860px) {
+      .lic table, .lic tbody, .lic tr, .lic td { display: block; width: 100%; }
+      .lic thead { display: none; }
+      .lic tr { border-bottom: 1px solid var(--line); padding: 8px 0; position: relative; }
+      .lic td { border: 0; padding: 3px 12px 3px 46px; }
+      .lic td.ok { position: absolute; left: 6px; top: 10px; width: 34px; padding: 0; }
+    }
+    .lic .danger { background: var(--err-soft); border: 1px solid #fecaca; border-left: 5px solid var(--err); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0 18px; font-size: 14.5px; color: var(--ink-2); max-width: 90ch; }
+    .lic .danger strong { display: block; color: var(--err); font-size: 16px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+<main class="lic" id="main">
+  <a class="back" href="./">‹ Back to the fitting</a> · <a class="back" href="print-services.html">Online printing services</a>
+  <h1>Tools and licences</h1>
+  <div class="danger" id="disclaimer" role="note">
+    <strong>Academic use only. Any real use is at your own risk.</strong>
+    This stock design is shared for study and research. It has not been tested, certified or approved for use on a real
+    rifle. A printed stock can crack, break or come loose, which could injure you or someone near you and damage an action,
+    barrel and sights worth around US$6,000. The design, files, app and every estimate on this site come with no warranty
+    of any kind, and the authors accept no liability for injury, loss or damage. Have a qualified gunsmith inspect any stock
+    before it goes on a rifle. This is plain-language guidance, not legal advice; have a lawyer review it before relying on it.
+  </div>
+  <p class="lede">The stock is designed to be released as open source. This page lists every outside tool and library the
+    stock design and this fitting app use, who owns each one, the licence it is under, and whether the way we use it fits
+    that licence. Licences were checked against each project's own LICENSE file in December 2026.</p>
+  <p class="disclaimer"><strong>Not legal advice.</strong> This is an engineering checklist made to spot problems early. It
+    is not a legal opinion. Check with someone qualified before relying on it for a commercial release.</p>
+  <div class="legend">
+    <span><span class="yes">✓</span> Our use fits the licence as things stand.</span>
+    <span><span class="flag">⚠</span> Fine to use, but there is something to do or watch before the open-source release.</span>
+  </div>
+
+  <h2>The stock design (print-design repository)</h2>
+  <p class="sub">The parametric stock is modelled in Python with build123d, checked, meshed and exported for the printer.</p>
+  <table>
+    <thead><tr><th></th><th>Tool</th><th>Repository and owner</th><th>Licence</th><th>Notes and obligations</th></tr></thead>
+    <tbody>
+      <tr><td class="ok yes" aria-label="compliant">✓</td>
+        <td class="tool">build123d<span class="use">The CAD library the whole stock is written in</span></td>
+        <td><a href="https://github.com/gumyr/build123d">github.com/gumyr/build123d</a><br>build123d project (Roger Maitland, gumyr)</td>
+        <td class="spdx">Apache-2.0</td>
+        <td>Permissive. We only call it. If we ever ship a copy of it, keep its licence and NOTICE.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">OCP<span class="use">Python bindings to the geometry kernel</span></td>
+        <td><a href="https://github.com/CadQuery/OCP">github.com/CadQuery/OCP</a><br>CadQuery</td>
+        <td class="spdx">Apache-2.0</td>
+        <td>Permissive. Installed as a dependency, not shipped by us.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Open CASCADE Technology (OCCT)<span class="use">The geometry kernel under build123d</span></td>
+        <td><a href="https://github.com/Open-Cascade-SAS/OCCT">github.com/Open-Cascade-SAS/OCCT</a><br>Open Cascade SAS</td>
+        <td class="spdx">LGPL-2.1 + OCCT exception</td>
+        <td>Weak copyleft. It is used unmodified as a shared library inside the OCP wheels, so it puts no terms on our code or
+          on the stock design. Only changes to OCCT itself would have to be shared.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">ocp_viewer<span class="use">The 3D review viewer</span></td>
+        <td><a href="https://github.com/bernhard-42/ocp_viewer">github.com/bernhard-42/ocp_viewer</a><br>Bernhard Walter</td>
+        <td class="spdx">Apache-2.0</td>
+        <td>Permissive. Run as a separate program.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">ocp_vscode<span class="use">Optional preview in the part template</span></td>
+        <td><a href="https://github.com/bernhard-42/vscode-ocp-cad-viewer">github.com/bernhard-42/vscode-ocp-cad-viewer</a><br>Bernhard Walter</td>
+        <td class="spdx">Apache-2.0</td>
+        <td>Permissive. Optional import.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">trimesh<span class="use">Mesh checks, STL and 3MF export</span></td>
+        <td><a href="https://github.com/mikedh/trimesh">github.com/mikedh/trimesh</a><br>Michael Dawson-Haggerty</td>
+        <td class="spdx">MIT</td>
+        <td>Permissive. Keep the copyright notice if it is ever bundled.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">manifold3d<span class="use">Robust mesh booleans</span></td>
+        <td><a href="https://github.com/elalish/manifold">github.com/elalish/manifold</a><br>Emmett Lalish</td>
+        <td class="spdx">Apache-2.0</td>
+        <td>Permissive.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">scikit-image<span class="use">Image analysis in the checks</span></td>
+        <td><a href="https://github.com/scikit-image/scikit-image">github.com/scikit-image/scikit-image</a><br>scikit-image team</td>
+        <td class="spdx">BSD-3-Clause</td>
+        <td>Permissive.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Rtree<span class="use">Spatial index for mesh queries</span></td>
+        <td><a href="https://github.com/Toblerity/rtree">github.com/Toblerity/rtree</a><br>Toblerity</td>
+        <td class="spdx">MIT</td>
+        <td>Permissive (its bundled libspatialindex is MIT too).</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Shapely<span class="use">2D sections and outlines</span></td>
+        <td><a href="https://github.com/shapely/shapely">github.com/shapely/shapely</a><br>Shapely contributors</td>
+        <td class="spdx">BSD-3-Clause</td>
+        <td>Permissive. Its wheels carry GEOS (LGPL-2.1) as a shared library, unmodified, so nothing passes to us.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">NumPy<span class="use">Numerics</span></td>
+        <td><a href="https://github.com/numpy/numpy">github.com/numpy/numpy</a><br>NumPy developers</td>
+        <td class="spdx">BSD-3-Clause</td>
+        <td>Permissive.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">SciPy<span class="use">Numerics and fitting</span></td>
+        <td><a href="https://github.com/scipy/scipy">github.com/scipy/scipy</a><br>SciPy developers</td>
+        <td class="spdx">BSD-3-Clause</td>
+        <td>Permissive.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Matplotlib<span class="use">Renders, orientation images, FEA heat maps</span></td>
+        <td><a href="https://github.com/matplotlib/matplotlib">github.com/matplotlib/matplotlib</a><br>Matplotlib Development Team</td>
+        <td class="spdx">Matplotlib licence (PSF-style)</td>
+        <td>Permissive. Images we make with it are ours.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">PyYAML<span class="use">Reading the invariants and settings files</span></td>
+        <td><a href="https://github.com/yaml/pyyaml">github.com/yaml/pyyaml</a><br>YAML project</td>
+        <td class="spdx">MIT</td>
+        <td>Permissive.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Pillow<span class="use">Image handling</span></td>
+        <td><a href="https://github.com/python-pillow/Pillow">github.com/python-pillow/Pillow</a><br>Jeffrey A. Clark and contributors</td>
+        <td class="spdx">MIT-CMU</td>
+        <td>Permissive.</td></tr>
+      <tr><td class="ok flag" aria-label="watch">⚠</td>
+        <td class="tool">pillow-heif<span class="use">Reading iPhone HEIC print photos</span></td>
+        <td><a href="https://github.com/bigcat88/pillow_heif">github.com/bigcat88/pillow_heif</a><br>Alexander Piskun (bigcat88)</td>
+        <td class="spdx">BSD-3-Clause source; GPL-2.0 binary wheels</td>
+        <td>Fine as a dependency people install themselves. Its prebuilt wheels include x265 (GPL-2.0), so never bundle those
+          wheels into a release package unless that package is GPL. Consider making it an optional extra.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">pytest<span class="use">Tests</span></td>
+        <td><a href="https://github.com/pytest-dev/pytest">github.com/pytest-dev/pytest</a><br>pytest-dev</td>
+        <td class="spdx">MIT</td>
+        <td>Permissive. Development only.</td></tr>
+      <tr><td class="ok flag">⚠</td>
+        <td class="tool">Gmsh<span class="use">Meshes each part for the FEA strength check</span></td>
+        <td><a href="https://gitlab.onelab.info/gmsh/gmsh">gitlab.onelab.info/gmsh/gmsh</a><br>Christophe Geuzaine and Jean-François Remacle</td>
+        <td class="spdx">GPL-2.0-or-later (with linking exception)</td>
+        <td>Strong copyleft. <code>fea_check.py</code> imports Gmsh's Python API, so it runs inside our process. That is fine
+          for publishing our source, as long as the licence we choose for our code is GPL-compatible (MIT, BSD, Apache-2.0
+          and GPL all are). Keep Gmsh an optional install (the <code>fea</code> extra) and never ship a Gmsh binary inside a
+          non-GPL package. The stock files the FEA produces are not affected.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">CalculiX (ccx)<span class="use">FEA solver for the strength check</span></td>
+        <td><a href="https://github.com/Dhondtguido/CalculiX">github.com/Dhondtguido/CalculiX</a> (<a href="http://www.dhondt.de/">dhondt.de</a>)<br>Guido Dhondt and Klaus Wittig</td>
+        <td class="spdx">GPL-2.0</td>
+        <td>Run as a separate program that reads input files and writes results, so its copyleft does not reach our code or
+          the design. Installed by the user, not shipped by us.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">homebrew-calculix<span class="use">Install recipe for ccx on macOS</span></td>
+        <td><a href="https://github.com/costerwi/homebrew-calculix">github.com/costerwi/homebrew-calculix</a><br>Carl Osterwisch</td>
+        <td class="spdx">MIT</td>
+        <td>Permissive. Only named in the install notes.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">BESO<span class="use">Optional topology optimisation hints</span></td>
+        <td><a href="https://github.com/calculix/beso">github.com/calculix/beso</a><br>CalculiX community (František Löffelmann)</td>
+        <td class="spdx">LGPL-3.0</td>
+        <td>Weak copyleft. Used from a separate checkout, not copied into our repository. If we ever change and share its
+          files, those changes stay LGPL-3.0.</td></tr>
+      <tr><td class="ok flag">⚠</td>
+        <td class="tool">Bambu Studio<span class="use">Slicer, run through its command line</span></td>
+        <td><a href="https://github.com/bambulab/BambuStudio">github.com/bambulab/BambuStudio</a><br>Bambu Lab</td>
+        <td class="spdx">AGPL-3.0</td>
+        <td>Running it as an app or CLI is fine, and our own presets in <code>printer/presets/</code> only name their Bambu
+          parents, so they are ours. But <code>printer/profiles/*.json</code> are full merged copies of Bambu's system
+          profiles, which come from the AGPL repository. Before release, either take them out of git (they regenerate from
+          each user's install) or keep them with an AGPL-3.0 notice and credit to Bambu Lab.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">uv<span class="use">Sets up the viewer's Python environment</span></td>
+        <td><a href="https://github.com/astral-sh/uv">github.com/astral-sh/uv</a><br>Astral</td>
+        <td class="spdx">Apache-2.0 or MIT</td>
+        <td>Permissive. Run as a tool.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Autodesk Fusion<span class="use">Viewer only, never the source</span></td>
+        <td><a href="https://www.autodesk.com/products/fusion-360">autodesk.com</a><br>Autodesk</td>
+        <td class="spdx">Proprietary</td>
+        <td>Not open source, but the design does not depend on it: the source is build123d. If Fusion is on a personal-use licence, that
+          licence does not allow commercial work, so keep it out of any paid build path.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>This fitting app</h2>
+  <p class="sub">The app itself has no third-party code at run time. Everything below is used only to test and publish it.</p>
+  <table>
+    <thead><tr><th></th><th>Tool</th><th>Repository and owner</th><th>Licence</th><th>Notes and obligations</th></tr></thead>
+    <tbody>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Ajv<span class="use">Checks the JSON schema in tests</span></td>
+        <td><a href="https://github.com/ajv-validator/ajv">github.com/ajv-validator/ajv</a><br>Evgeny Poberezkin and ajv-validator</td>
+        <td class="spdx">MIT</td>
+        <td>Development only, not shipped to clients.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">ajv-formats<span class="use">Format checks for Ajv</span></td>
+        <td><a href="https://github.com/ajv-validator/ajv-formats">github.com/ajv-validator/ajv-formats</a><br>ajv-validator</td>
+        <td class="spdx">MIT</td>
+        <td>Development only.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Ajv's own dependencies<span class="use">fast-deep-equal, fast-uri, json-schema-traverse, require-from-string</span></td>
+        <td><a href="https://github.com/epoberezkin/fast-deep-equal">epoberezkin/fast-deep-equal</a>,
+          <a href="https://github.com/fastify/fast-uri">fastify/fast-uri</a>,
+          <a href="https://github.com/epoberezkin/json-schema-traverse">epoberezkin/json-schema-traverse</a>,
+          <a href="https://github.com/floatdrop/require-from-string">floatdrop/require-from-string</a></td>
+        <td class="spdx">MIT, BSD-3-Clause</td>
+        <td>Development only.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Playwright (playwright-core)<span class="use">Browser tests</span></td>
+        <td><a href="https://github.com/microsoft/playwright">github.com/microsoft/playwright</a><br>Microsoft</td>
+        <td class="spdx">Apache-2.0</td>
+        <td>Development only.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">GitHub Actions<span class="use">checkout, setup-node, upload-pages-artifact, deploy-pages</span></td>
+        <td><a href="https://github.com/actions">github.com/actions</a><br>GitHub</td>
+        <td class="spdx">MIT</td>
+        <td>Used to build and publish the site. Nothing from them ends up in the app.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Inter typeface<span class="use">Named in the styles, not included</span></td>
+        <td><a href="https://github.com/rsms/inter">github.com/rsms/inter</a><br>Rasmus Andersson</td>
+        <td class="spdx">OFL-1.1</td>
+        <td>The app only asks for Inter if the device already has it, so no font file is shipped. If we ever bundle it, include
+          the OFL text.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Drawings and icons<span class="use"><code>img/</code> and <code>icons/</code></span></td>
+        <td>Made for this project by our own generator scripts</td>
+        <td class="spdx">Ours</td>
+        <td>Not traced from anyone else's form. They take the licence we choose for the app.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Our own repositories</h2>
+  <table>
+    <thead><tr><th></th><th>Item</th><th>Where</th><th>Status</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Stock design<span class="use">print-design repository</span></td>
+        <td><a href="https://github.com/KomplexMojo/print-design">github.com/KomplexMojo/print-design</a><br>KomplexMojo</td>
+        <td class="spdx">CERN-OHL-S-2.0 (design), MIT (tools)</td>
+        <td>Chosen December 2026. Anyone may make, change and sell the stock, but a changed design that is shared or sold
+          must be published under the same licence. The check, export and viewer tools are MIT, which keeps them compatible
+          with Gmsh. <code>LICENSE.md</code> in the repository says which files are which.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Fitting app<span class="use">This app</span></td>
+        <td><a href="https://github.com/KomplexMojo/printed-to-fit-biathlon-stock">github.com/KomplexMojo/printed-to-fit-biathlon-stock</a><br>KomplexMojo</td>
+        <td class="spdx">MIT</td>
+        <td>Chosen December 2026. Free to use, change and share, keeping the copyright notice.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Anschütz 1827F parts list<span class="use"><code>designs/biathlon-stock/reference/</code></span></td>
+        <td>J.G. Anschütz GmbH</td>
+        <td class="spdx">Publicly available</td>
+        <td>Anschütz's own public document, used for the action interface sizes. Kept out of the public repository (PDFs in that
+          folder are ignored by git); get it from Anschütz.</td></tr>
+      <tr><td class="ok yes">✓</td>
+        <td class="tool">Brand names<span class="use">Anschütz, IBU, Larsen, Bambu Lab</span></td>
+        <td>Their owners</td>
+        <td class="spdx">Trademarks</td>
+        <td>We name them only to say what the stock fits or follows. Keep it that way: no logos, and no wording that suggests
+          they endorse the stock.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Weight and balance (estimate)</h2>
+  <p class="sub">Estimates for the current design, not weighed parts. Printed parts are ±10 %; sights and rounds are estimated.
+    The final stock uses 100 % infill in the rear stock.</p>
+  <table>
+    <thead><tr><th></th><th>Item</th><th>PLA prototype</th><th>PAHT-CF final</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="ok"></td><td class="tool">Printed stock</td><td>1.67 kg</td><td>2.10 kg</td>
+        <td>The final stock is about 0.77 kg heavier than the factory Bionic stock.</td></tr>
+      <tr><td class="ok"></td><td class="tool">Rifle, no magazines</td><td>3.79 kg</td><td>4.22 kg</td>
+        <td>Barrelled action 1880 g (<a href="https://anschutznorthamerica.com/uploads/1/9/9/7/19975381/anschutz_biathlon_brochure_-_en_-_2024-04.pdf">Anschütz biathlon brochure</a>).</td></tr>
+      <tr><td class="ok yes">✓</td><td class="tool">Ready to shoot (5 magazines)</td><td>4.04 kg</td><td>4.47 kg</td>
+        <td>Both above the IBU minimum of 3.5 kg. Magazine 33 g each
+          (<a href="https://riflemags.co.uk/anschutz-5-round-22lr-biathlon-magazine-1827-u2">riflemags.co.uk</a>).</td></tr>
+      <tr><td class="ok"></td><td class="tool">Balance point</td><td>134 mm</td><td>141 mm</td>
+        <td>Forward of the trigger. The factory stock balances at about 140 mm.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Printing it</h2>
+  <p class="sub">No suitable printer? <a href="print-services.html">Online printing services for carbon-fibre nylon and ASA ›</a></p>
+
+  <h2>Before the open-source release</h2>
+  <ol class="actions">
+    <li>Merge the licence files into both repositories (chosen: CERN-OHL-S-2.0 for the design, MIT for the software).</li>
+    <li>Merge the change that takes the Anschütz parts-list PDF out of the public repository (no history purge needed).</li>
+    <li>Take the merged Bambu profiles in <code>printer/profiles/</code> out of git, or mark them AGPL-3.0.</li>
+    <li>Keep Gmsh and pillow-heif optional, and keep our code under a GPL-compatible licence.</li>
+    <li>Merge the third-party notices files (written for both repositories).</li>
+  </ol>
+</main>
+</body>
+</html>

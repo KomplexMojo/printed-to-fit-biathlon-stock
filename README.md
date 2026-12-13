@@ -1,5 +1,11 @@
 # Biathlon stock fitting (PWA)
 
+> **Academic use only. Any real use is at your own risk.** The biathlon stock this app fits is shared for study and
+> research. It has not been tested, certified or approved for use on a real rifle, and a failed printed stock can injure
+> people and damage an action and barrel worth around US$6,000. No warranty, no liability, not legal advice.
+> Read [DISCLAIMER.md](DISCLAIMER.md) before using the app or the design. The app asks you to tick an acknowledgement
+> before Build or Export.
+
 A customer-facing web app that walks a client through the Biathlon Stock Fit Form step by
 step and exports one JSON file for the parametric CAD model in `print-design`
 (`designs/biathlon-stock/fusion`, loaded by `fusion_load_params.py`).
@@ -67,3 +73,8 @@ the fitting file and send it themselves.
 
 `./deploy.sh` is an optional private copy on your own server (settings in a gitignored
 `deploy.env`, see the script header).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Third-party packages: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Academic use only:
+[DISCLAIMER.md](DISCLAIMER.md).

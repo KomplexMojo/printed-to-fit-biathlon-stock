@@ -25,7 +25,7 @@ npm test --silent
 echo "==> build"
 BUILD_DIR="$(mktemp -d)"
 trap 'rm -rf "$BUILD_DIR"' EXIT
-FILES=(index.html manifest.webmanifest sw.js css js img icons schema)
+FILES=(index.html licences.html print-services.html manifest.webmanifest sw.js css js img icons schema)
 cp -R "${FILES[@]}" "$BUILD_DIR/"
 HASH="$(cd "$BUILD_DIR" && find . -type f -print0 | sort -z | xargs -0 shasum | shasum | cut -c1-10)"
 sed -i '' "s/const BUILD = \"dev\";/const BUILD = \"$HASH\";/" "$BUILD_DIR/sw.js"

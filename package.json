@@ -2,6 +2,7 @@
   "name": "biathlon-fit-pwa",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Client fitting PWA for a made-to-measure 3D-printed biathlon stock. Exports a versioned JSON record for the CAD model.",
   "scripts": {
