@@ -228,14 +228,13 @@
         "P",
         "AA",
         "AG",
-        "AH",
-        "AI"
+        "AH"
       ],
       "properties": {
         "T": {
           "type": "object",
           "title": "T · Shooting side",
-          "description": "The side you shoot from: the hand on the trigger and the eye you aim with.",
+          "description": "The hand on the trigger.",
           "required": [
             "name",
             "group",
@@ -397,7 +396,7 @@
         "G": {
           "type": "object",
           "title": "G · Palm length",
-          "description": "Wrist crease to the crease at the base of the middle finger.",
+          "description": "Wrist crease to the base of the middle finger.",
           "required": [
             "name",
             "group",
@@ -479,7 +478,7 @@
         "J": {
           "type": "object",
           "title": "J · Hand breadth",
-          "description": "Across the knuckles, index to little finger, fingers together (caliper or ruler).",
+          "description": "Across the knuckles, fingers together.",
           "required": [
             "name",
             "group",
@@ -561,7 +560,7 @@
         "M": {
           "type": "object",
           "title": "M · Grip diameter",
-          "description": "Largest tube or dowel you can wrap with fingertips just touching the palm.",
+          "description": "Largest tube you can wrap, fingertips just touching the palm.",
           "required": [
             "name",
             "group",
@@ -643,7 +642,7 @@
         "P": {
           "type": "object",
           "title": "P · Cheek-to-eye height",
-          "description": "Head in shooting posture: cheek contact point up to the centre of the aiming pupil (mirror or photo).",
+          "description": "Cheek contact point up to the centre of the aiming pupil.",
           "required": [
             "name",
             "group",
@@ -725,7 +724,7 @@
         "AA": {
           "type": "object",
           "title": "AA · Current length of pull",
-          "description": "Trigger blade to the centre of the butt plate face.",
+          "description": "Trigger blade to the centre of the butt plate.",
           "required": [
             "name",
             "group",
@@ -807,7 +806,7 @@
         "AG": {
           "type": "object",
           "title": "AG · Trigger to hand-stop",
-          "description": "Trigger blade forward to the front face of the hand-stop.",
+          "description": "Trigger blade forward to the front face of the hand stop.",
           "required": [
             "name",
             "group",
@@ -917,88 +916,6 @@
               ],
               "minimum": 150,
               "maximum": 700
-            },
-            "status": {
-              "enum": [
-                "measured",
-                "derived",
-                "unknown",
-                "missing"
-              ],
-              "description": "derived = not asked, copied from derived_from; unknown = client could not measure it; missing = left blank"
-            },
-            "derived_from": {
-              "type": "string"
-            },
-            "how_measured": {
-              "type": "string"
-            },
-            "options": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "typical_range": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              },
-              "minItems": 2,
-              "maxItems": 2
-            },
-            "accepted_range": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              },
-              "minItems": 2,
-              "maxItems": 2
-            },
-            "flag": {
-              "enum": [
-                "outside_typical_range"
-              ]
-            },
-            "drives_design": {
-              "type": "boolean"
-            },
-            "drives": {
-              "type": "string"
-            }
-          }
-        },
-        "AI": {
-          "type": "object",
-          "title": "AI · Trigger to rear harness",
-          "description": "Trigger blade back to the rear harness connector.",
-          "required": [
-            "name",
-            "group",
-            "unit",
-            "value",
-            "status"
-          ],
-          "properties": {
-            "letter": {
-              "const": "J"
-            },
-            "name": {
-              "const": "Trigger to rear harness"
-            },
-            "group": {
-              "const": "rifle"
-            },
-            "unit": {
-              "const": "mm"
-            },
-            "value": {
-              "type": [
-                "number",
-                "null"
-              ],
-              "minimum": 30,
-              "maximum": 500
             },
             "status": {
               "enum": [
@@ -1261,7 +1178,7 @@
         "handedness": {
           "type": "object",
           "title": "handedness",
-          "description": "Fusion face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature.",
+          "description": "CAD face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature.",
           "required": [
             "value",
             "unit",
@@ -1306,7 +1223,7 @@
         "bolt_side": {
           "type": "object",
           "title": "bolt_side",
-          "description": "Fusion bolt_dir: +1 right, -1 left. Left and right-hand actions put the bolt on the shooting side, so it follows T. Formula: same side as T",
+          "description": "CAD bolt_dir: +1 right, -1 left. Left and right-hand actions put the bolt on the shooting side, so it follows T. Formula: same side as T",
           "required": [
             "value",
             "unit",
@@ -1351,7 +1268,7 @@
         "mag_side": {
           "type": "object",
           "title": "mag_side",
-          "description": "Fusion mag_side: +1 right, -1 left; the shooting-hand side, away from the cheek. The harness boss goes on the other side. Formula: same side as T",
+          "description": "CAD mag_side: +1 right, -1 left; the shooting-hand side, away from the cheek. The harness boss goes on the other side. Formula: same side as T",
           "required": [
             "value",
             "unit",
@@ -1396,7 +1313,7 @@
         "sling_type": {
           "type": "object",
           "title": "sling_type",
-          "description": "Fusion sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet.",
+          "description": "CAD sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet.",
           "required": [
             "value",
             "unit",
@@ -1726,50 +1643,6 @@
             },
             "method": {
               "const": "direct"
-            },
-            "sources": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "formula": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
-            },
-            "ibu_constraint": {
-              "type": "string"
-            },
-            "fusion": {
-              "type": "string",
-              "description": "Fusion user parameter it feeds"
-            }
-          }
-        },
-        "harness_rear_position": {
-          "type": "object",
-          "title": "harness_rear_position",
-          "description": "X of the rear harness connector (behind the trigger, so negative). Formula: -AI",
-          "required": [
-            "value",
-            "unit",
-            "method",
-            "sources"
-          ],
-          "properties": {
-            "value": {
-              "type": [
-                "number",
-                "null"
-              ]
-            },
-            "unit": {
-              "const": "mm"
-            },
-            "method": {
-              "const": "derived"
             },
             "sources": {
               "type": "array",

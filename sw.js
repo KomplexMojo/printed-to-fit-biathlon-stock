@@ -8,6 +8,8 @@ const ASSETS = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
   "img/fig1-standing-front.svg", "img/fig2a-side-arm-bent.svg", "img/fig2b-shoulder-pocket.svg",
   "img/fig3-hand.svg", "img/fig4-head.svg", "img/fig5-prone.svg", "img/fig6-standing.svg", "img/fig7-rifle.svg",
+  "img/stock/stock-side.png", "img/stock/stock-palm.png", "img/stock/stock-handrise.png", "img/stock/stock-grip.png",
+  "img/stock/stock-cheek.png", "img/stock/stock-lop.png", "img/stock/stock-handstop.png", "img/stock/stock-harness.png",
   "schema/biathlon-stock-fit.v1.schema.json", "samples/default-180cm-left.json",
 ];
 

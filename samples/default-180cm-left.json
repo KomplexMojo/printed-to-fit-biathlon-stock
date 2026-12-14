@@ -221,25 +221,6 @@
       ],
       "drives_design": true,
       "drives": "Sets where the front harness anchor sits."
-    },
-    "AI": {
-      "letter": "J",
-      "name": "Trigger to rear harness",
-      "group": "rifle",
-      "unit": "mm",
-      "value": 240,
-      "status": "measured",
-      "how_measured": "Trigger blade back to the rear harness connector.",
-      "typical_range": [
-        100,
-        380
-      ],
-      "accepted_range": [
-        30,
-        500
-      ],
-      "drives_design": true,
-      "drives": "Sets where the rear harness anchor sits."
     }
   },
   "rifle": {
@@ -381,17 +362,6 @@
       "ibu_constraint": "marking_surface",
       "note": "X of the harness T-slot boss (forward of the trigger is positive).",
       "fusion": "harness_front_position = m_AH"
-    },
-    "harness_rear_position": {
-      "value": -240,
-      "unit": "mm",
-      "method": "derived",
-      "sources": [
-        "AI"
-      ],
-      "formula": "-AI",
-      "note": "X of the rear harness connector (behind the trigger, so negative).",
-      "fusion": "harness_rear_position = -m_AI"
     },
     "grip_circumference": {
       "value": 131.9,

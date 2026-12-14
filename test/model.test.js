@@ -42,7 +42,7 @@ test("complete sample is ready and validates against the schema", () => {
   assert.equal(doc.cad_parameters.handedness.value, "left");
   assert.equal(doc.cad_parameters.bolt_side.value, "left");
   assert.equal(doc.cad_parameters.lop.value, Number(d.measurements.AA));
-  assert.equal(doc.cad_parameters.harness_rear_position.value, -Number(d.measurements.AI));
+  assert.equal(doc.cad_parameters.harness_rear_position, undefined);  // AI dropped (v1.9): rear harness is fixed in CAD
   assert.equal(doc.cad_parameters.grip_length, undefined);          // fixed 100 mm in CAD (v1.4)
   assert.equal(doc.cad_parameters.prone_hand_length.value, Number(d.measurements.J));
   assert.equal(doc.cad_parameters.grip_swell.value, 5.4);
@@ -54,7 +54,7 @@ test("complete sample is ready and validates against the schema", () => {
   assert.equal(doc.marking.serial, null);
   assert.equal(doc.measurements.AA.letter, "F");
   assert.equal(doc.measurements.T.letter, "A");
-  assert.deepEqual(Object.keys(doc.measurements).sort(), ["AA", "AG", "AH", "AI", "G", "J", "M", "P", "S", "T"]);
+  assert.deepEqual(Object.keys(doc.measurements).sort(), ["AA", "AG", "AH", "G", "J", "M", "P", "S", "T"]);
   assert.equal(doc.athlete.cross_dominant, false);
 });
 

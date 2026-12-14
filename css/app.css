@@ -287,3 +287,19 @@ dialog#zoom::backdrop { background: rgba(15, 23, 42, .6); }
 .parts-table tr.is-got strong { text-decoration: line-through; }
 .parts-total { margin: 8px 2px 0; font-size: 14.5px; font-weight: 600; }
 .parts-extra { margin-top: 22px; }
+
+/* ---------- "?" help dialog and stock pictures (v1.9) ---------- */
+.mhead { display: flex; align-items: center; gap: 6px; }
+.qmark { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 50%;
+  border: 1px solid #fdba74; background: var(--accent-soft); color: var(--accent-2); font-size: 12px; font-weight: 700; cursor: pointer; vertical-align: 1px; }
+.qmark:hover { background: #ffedd5; }
+.stock-thumb { display: block; margin-top: 8px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; max-width: 240px; }
+.stock-thumb img { display: block; width: 100%; height: auto; }
+dialog#info { width: min(620px, 94vw); max-height: 88vh; padding: 18px 20px; border: 0; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+dialog#info::backdrop { background: rgba(15, 23, 42, .55); }
+.info-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+.info-head h3 { margin: 0; font-size: 17px; }
+#info-body p { margin: 8px 0; font-size: 15px; color: var(--ink-2); }
+.info-fig { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.info-fig img { display: block; width: 100%; height: auto; }
+.info-fig figcaption { font-size: 12.5px; color: var(--muted); padding: 6px 10px; border-top: 1px solid var(--line-2); background: #fbfcfd; }

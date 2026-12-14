@@ -143,8 +143,29 @@ function figureBlock(step) {
 }
 
 function drivesTag(m) {
-  return m.drives ? `<p class="drives"><span class="drives-tag">Shapes your stock</span> ${esc(m.drives)}</p>`
-    : `<p class="drives ref">For reference. Helps us check the fit.</p>`;
+  return m.drives ? `<p class="drives">${esc(m.drives)}</p>` : "";
+}
+
+// "?" next to a measurement's name: the longer how-to, what it shapes and the stock picture, in a dialog.
+function helpBtn(m) {
+  return m.more ? ` <button type="button" class="qmark" data-help="${m.id}" aria-label="More about ${esc(m.name)}">?</button>` : "";
+}
+
+// Picture of the stock area this measurement shapes (orange), beside the generic drawing.
+function stockThumb(m) {
+  return m.stock ? `<button type="button" class="stock-thumb" data-zoom="img/stock/${m.stock}" aria-label="Enlarge: ${esc(m.stockCap ?? "")}">
+      <img src="img/stock/${m.stock}" alt="${esc(m.stockCap ?? "")}, shown in orange" loading="lazy"></button>` : "";
+}
+
+function openHelp(id) {
+  const m = BY_ID[id];
+  const u = unitLabel(m.unit);
+  $("#info-title").textContent = `${m.letter ?? m.id} · ${m.name}`;
+  $("#info-body").innerHTML = `<p>${esc(m.more)}</p>
+    ${m.drives ? `<p class="drives"><span class="drives-tag">Shapes your stock</span> ${esc(m.drives)}</p>` : ""}
+    ${m.stock ? `<figure class="info-fig"><img src="img/stock/${m.stock}" alt="${esc(m.stockCap ?? "")}"><figcaption>${esc(m.stockCap ?? "")} in orange.</figcaption></figure>` : ""}
+    ${m.typical ? `<p class="typ">Typical ${m.typical[0]}–${m.typical[1]} ${u}.</p>` : ""}`;
+  $("#info").showModal();
 }
 
 function measureField(id) {
@@ -154,7 +175,7 @@ function measureField(id) {
   if (m.options) {
     return `<div class="mfield" id="f-${id}">
       <span class="badge">${m.letter ?? id}</span>
-      <div class="mtext"><label class="mname" id="l-${id}">${esc(m.name)}</label>${drivesTag(m)}<p class="how">${esc(m.how)}</p></div>
+      <div class="mtext"><div class="mhead"><label class="mname" id="l-${id}">${esc(m.name)}</label>${helpBtn(m)}</div>${drivesTag(m)}<p class="how">${esc(m.how)}</p>${stockThumb(m)}</div>
       <div class="seg" role="radiogroup" aria-labelledby="l-${id}">
         ${m.options.map((o) => `<button type="button" role="radio" aria-checked="${v === o}" class="seg-btn ${v === o ? "on" : ""}" data-side="${id}" data-val="${o}">${o === "L" ? "Left" : "Right"}</button>`).join("")}
       </div>
@@ -163,8 +184,7 @@ function measureField(id) {
   const u = unitLabel(m.unit);
   return `<div class="mfield ${skipped ? "skipped" : ""}" id="f-${id}">
     <span class="badge">${m.letter ?? id}</span>
-    <div class="mtext"><label class="mname" for="in-${id}">${esc(m.name)}</label>${drivesTag(m)}<p class="how">${esc(m.how)}</p>
-      <p class="typ">Typical ${m.typical[0]}–${m.typical[1]} ${u}</p></div>
+    <div class="mtext"><div class="mhead"><label class="mname" for="in-${id}">${esc(m.name)}</label>${helpBtn(m)}</div>${drivesTag(m)}<p class="how">${esc(m.how)}</p>${stockThumb(m)}</div>
     <div class="inwrap">
       <div class="unit-input"><input id="in-${id}" data-m="${id}" type="text" inputmode="${m.signed ? "text" : "decimal"}" autocomplete="off"
         value="${esc(v)}" ${skipped ? "disabled" : ""} aria-describedby="msg-${id}" placeholder="—"><span class="unit">${u}</span></div>
@@ -463,6 +483,7 @@ document.addEventListener("click", async (e) => {
   }
   if (b.dataset.rmphoto) { delete draft.photos[b.dataset.rmphoto]; touch(); render(); return; }
   if (b.dataset.zoom) return openZoom(b.dataset.zoom, b.querySelector("img")?.alt);
+  if (b.dataset.help) return openHelp(b.dataset.help);
   if (b.dataset.jump) { const [w, k] = b.dataset.jump.split(":"); return jumpTo(w, k); }
   if (b.dataset.build) return builderAct(b.dataset.build);
   switch (b.dataset.act) {
@@ -479,6 +500,7 @@ document.addEventListener("click", async (e) => {
   if (b.id === "nav-next") go(draft.step + 1);
   if (b.id === "nav-back") go(draft.step - 1);
   if (b.id === "zoom-close") $("#zoom").close();
+  if (b.id === "info-close") $("#info").close();
 });
 
 function refreshNav() {
@@ -507,6 +529,7 @@ function openZoom(src, alt) {
   d.showModal();
 }
 $("#zoom").addEventListener("click", (e) => { if (e.target.id === "zoom") e.currentTarget.close(); });
+$("#info").addEventListener("click", (e) => { if (e.target.id === "info") e.currentTarget.close(); });
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.matches("input[data-m], input[data-field]") && !e.target.matches("textarea")) {

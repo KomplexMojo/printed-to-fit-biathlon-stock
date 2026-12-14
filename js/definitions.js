@@ -1,40 +1,57 @@
 // Single source of truth for the fit form: measurements, rifle questions, steps and the
-// mapping onto the print-design CAD parameters (designs/biathlon-stock/fusion: stock_params.py REGISTRY
-// and fusion_build_demo.py DEMO_PARAMS). `drives` marks the measurements that shape the stock today.
+// mapping onto the print-design CAD parameters (designs/biathlon-stock/b123d: stock_params.py REGISTRY
+// and design_params.py DEMO_PARAMS). `drives` marks the measurements that shape the stock today.
 // Only the measurements that shape the stock are asked (Darren 2026-11-29). Clients see the letters A to J
-// (no I); the JSON keeps the original form ids (T, G, J, M, P, AA, AG, AH, AI) so the CAD loader is unchanged.
+// (no I); the JSON keeps the original form ids (T, G, J, M, P, AA, AG, AH) so the CAD loader is unchanged.
 //
 // Range semantics:
 //   typical: [lo, hi]  outside -> warning ("check this one"), export still allowed
 //   limits:  [lo, hi]  outside -> error (almost certainly a typo or wrong unit)
 
 export const SCHEMA_ID = "biathlon-stock-fit";
-export const SCHEMA_VERSION = "1.4.0";
-export const APP_VERSION = "1.6.0";
+export const SCHEMA_VERSION = "1.5.0";
+export const APP_VERSION = "1.9.0";
 
 export const MEASUREMENTS = [
-  // ---- Body ----
   // JSON keys stay the original form ids (the CAD loader reads m_<id>); `letter` is what the client sees (v1.2).
-  { id: "T", letter: "A", name: "Shooting side", drives: "Sets the side for the cheek, grip, bolt notch and spare mags.", group: "head", unit: "side", options: ["L", "R"],
-    how: "The side you shoot from: the hand on the trigger and the eye you aim with." },
+  // `how` is one line on the card; `more` opens in the "?" dialog. `stock` is the area of the stock it shapes
+  // (img/stock/, made by tools/gen-stock-images.py from the print-design reference build, left-handed).
+  // v1.9 (print-design main, PR 84): AI (trigger to rear harness) dropped: the rear harness is the fixed bungee
+  // clamp in the butt and no geometry reads harness_rear_position. Letters of the others are unchanged.
+  { id: "T", letter: "A", name: "Shooting side", drives: "Builds the stock left- or right-handed.", group: "head", unit: "side", options: ["L", "R"],
+    how: "The hand on the trigger.",
+    more: "Your aiming eye is taken to be on the same side. This flips the whole stock: the cheek piece and the harness anchor go on your face side; the bolt notch follows your action; the spare-mag slots and your name panel go on the other side.",
+    stock: "stock-side.png", stockCap: "Cheek piece, harness anchor and spare-mag slots (left-handed stock shown)" },
   { id: "S", name: "Aiming eye", group: "head", unit: "side", options: ["L", "R"], derivedFrom: "T",
     how: "Same side as T: your aiming eye always matches your trigger hand." },
   { id: "G", letter: "B", name: "Palm length", drives: "Sets the palm swell on the back of the grip.", group: "hand", unit: "mm", typical: [90, 125], limits: [60, 160],
-    how: "Wrist crease to the crease at the base of the middle finger." },
+    how: "Wrist crease to the base of the middle finger.",
+    more: "Palm facing you, fingers together and relaxed. Measure from the main crease at the wrist to the crease where the middle finger joins the palm. The swell on the back of the grip is one twentieth of this.",
+    stock: "stock-palm.png", stockCap: "Palm swell on the back of the grip" },
   { id: "J", letter: "C", name: "Hand breadth", drives: "Sets where the fore-end rises behind the hand stop.", group: "hand", unit: "mm", typical: [70, 100], limits: [50, 130],
-    how: "Across the knuckles, index to little finger, fingers together (caliper or ruler)." },
+    how: "Across the knuckles, fingers together.",
+    more: "Index-finger knuckle to little-finger knuckle, fingers together, with a caliper or a ruler laid across the back of the hand. In prone your support hand sits this far behind the hand stop; the fore-end stays shallow over that length, then rises toward the action.",
+    stock: "stock-handrise.png", stockCap: "Shallow fore-end behind the hand stop" },
   { id: "M", letter: "D", name: "Grip diameter", drives: "Sets the girth of the pistol grip.", group: "hand", unit: "mm", typical: [30, 48], limits: [20, 65],
-    how: "Largest tube or dowel you can wrap with fingertips just touching the palm." },
-  { id: "P", letter: "E", name: "Cheek-to-eye height", drives: "Sets your cheek (comb) height.", group: "head", unit: "mm", typical: [15, 45], limits: [5, 80],
-    how: "Head in shooting posture: cheek contact point up to the centre of the aiming pupil (mirror or photo)." },
-  { id: "AA", letter: "F", name: "Current length of pull", drives: "Sets the length of your new stock.", group: "rifle", unit: "mm", typical: [290, 380], limits: [220, 450],
-    how: "Trigger blade to the centre of the butt plate face." },
+    how: "Largest tube you can wrap, fingertips just touching the palm.",
+    more: "Try tubes, bottles or dowels of different sizes. Pick the largest one where your fingertips still just touch the base of your palm. The grip's girth is π times this. Grip length is fixed at 100 mm.",
+    stock: "stock-grip.png", stockCap: "Pistol grip" },
+  { id: "P", letter: "E", name: "Cheek-to-eye height", drives: "Sets the height of the cheek piece.", group: "head", unit: "mm", typical: [15, 45], limits: [5, 80],
+    how: "Cheek contact point up to the centre of the aiming pupil.",
+    more: "Settle into your shooting position on your current rifle. A helper photographs your face from the front with a ruler held upright at your cheek. Measure from where your cheek touches the stock up to the centre of the pupil of your aiming eye. The cheek piece is set so your eye lines up with the sights.",
+    stock: "stock-cheek.png", stockCap: "Cheek piece (comb)" },
+  { id: "AA", letter: "F", name: "Current length of pull", drives: "Sets the length of the stock.", group: "rifle", unit: "mm", typical: [290, 380], limits: [220, 450],
+    how: "Trigger blade to the centre of the butt plate.",
+    more: "Measure your current rifle, set up as you shoot it, straight along the bore line from the front of the trigger blade to the centre of the butt plate face. One value is used for prone and standing.",
+    stock: "stock-lop.png", stockCap: "Butt position" },
   { id: "AG", letter: "G", name: "Trigger to hand-stop", drives: "Sets where the hand stop sits.", group: "rifle", unit: "mm", typical: [300, 480], limits: [200, 600],
-    how: "Trigger blade forward to the front face of the hand-stop." },
-  { id: "AH", letter: "H", name: "Trigger to front harness", drives: "Sets where the front harness anchor sits.", group: "rifle", unit: "mm", typical: [300, 560], limits: [150, 700],
-    how: "Trigger blade forward to the front harness connector." },
-  { id: "AI", letter: "J", name: "Trigger to rear harness", drives: "Sets where the rear harness anchor sits.", group: "rifle", unit: "mm", typical: [100, 380], limits: [30, 500],
-    how: "Trigger blade back to the rear harness connector." },
+    how: "Trigger blade forward to the front face of the hand stop.",
+    more: "Measure on your current rifle with the hand stop where you like it for prone. The new hand stop has no rail: it sits at this distance.",
+    stock: "stock-handstop.png", stockCap: "Hand stop" },
+  { id: "AH", letter: "H", name: "Trigger to front harness", drives: "Sets where the harness anchor sits.", group: "rifle", unit: "mm", typical: [300, 560], limits: [150, 700],
+    how: "Trigger blade forward to the front harness connector.",
+    more: "Measure on your current rifle to where your harness clips on. The new stock has a fixed T-slot anchor at this distance on your face side, with no rail.",
+    stock: "stock-harness.png", stockCap: "Harness anchor" },
 ];
 
 export const GROUPS = {
@@ -106,16 +123,16 @@ export const STEPS = [
   { id: "welcome", title: "Welcome", kind: "welcome" },
   { id: "client", title: "Your details", kind: "client" },
   { id: "sides", title: "Shooting side", kind: "measure", ids: ["T"],
-    intro: "This sets which way round your stock is built. Everything on the cheek and palm side follows it." },
+    intro: "Which way round your stock is built." },
   { id: "hand", title: "Shooting hand", kind: "measure", ids: ["G", "J", "M"],
     figs: [["fig3-hand.svg", "Fig. 1 · Shooting hand, palm facing you"]],
-    intro: "These size your pistol grip. Palm facing you, fingers together and relaxed." },
+    intro: "Palm facing you, fingers together and relaxed." },
   { id: "head", title: "Cheek height", kind: "measure", ids: ["P"],
     figs: [["fig4-head.svg", "Fig. 2 · Head, front, in shooting posture"]],
-    intro: "Settle into position on your rifle and have a helper photograph your face from the front with a ruler at your cheek." },
-  { id: "rifle", title: "Current rifle", kind: "measure", ids: ["AA", "AG", "AH", "AI"],
+    intro: "In your shooting position, with a helper." },
+  { id: "rifle", title: "Current rifle", kind: "measure", ids: ["AA", "AG", "AH"],
     figs: [["fig7-rifle.svg", "Fig. 3 · Your current rifle, side view"]],
-    intro: "Measure the rifle you shoot now. These set your length of pull, hand stop and harness positions." },
+    intro: "Measure the rifle you shoot now, set up as you shoot it." },
   { id: "rifle-details", title: "Rifle details", kind: "rifle" },
   { id: "photos", title: "Photos and notes", kind: "photos" },
   { id: "review", title: "Review and send", kind: "review" },
@@ -143,29 +160,29 @@ export const IBU_CONSTRAINTS = [
   { id: "sling_width", rule: "IBU MC (sling)", limit_mm: { max: 40 }, text: "Sling at most 40 mm wide.", affected_parameters: ["sling_type", "sling_tab_w"] },
 ];
 
-// CAD parameter mapping onto print-design designs/biathlon-stock/fusion (stock_params.py REGISTRY,
-// fusion_build_demo.py DEMO_PARAMS). Only what the athlete changes is listed (HANDOFF "Decided"):
+// CAD parameter mapping onto print-design designs/biathlon-stock/b123d (stock_params.py REGISTRY,
+// design_params.py DEMO_PARAMS). The `fusion` key is kept for the record format; it names the build123d row. Only what the athlete changes is listed (HANDOFF "Decided"):
 // stock length, cheek height, hand stop, harness positions, spare-mag side, the grip girth and swell, the sling type
 // and the standing block variant. Everything else (butt plate, hooks, block mount, grip length, action inlet) is fixed in CAD.
 // method: "direct"  value = the measurement as given
 //         "derived" value = formula of measurements (formula given as text and computed here)
 //         "rifle"   value from the rifle details
-// Coordinate frame (same as the Fusion model): X forward along the bore, 0 at the trigger blade;
+// Coordinate frame (same as the CAD model): X forward along the bore, 0 at the trigger blade;
 // Y up, 0 on the bore line; Z lateral, +Z is the shooter's right.
 const sideWord = (s) => (s === "L" ? "left" : s === "R" ? "right" : null);
 export const CAD_PARAMETERS = [
   { param: "handedness", unit: null, sources: ["T"], method: "direct", fusion: "face_side",
     compute: (m) => sideWord(m.T),
-    note: "Fusion face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature." },
+    note: "CAD face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature." },
   { param: "bolt_side", unit: null, sources: ["T"], method: "derived", formula: "same side as T", fusion: "bolt_dir",
     compute: (m) => sideWord(m.T),
-    note: "Fusion bolt_dir: +1 right, -1 left. Left and right-hand actions put the bolt on the shooting side, so it follows T." },
+    note: "CAD bolt_dir: +1 right, -1 left. Left and right-hand actions put the bolt on the shooting side, so it follows T." },
   { param: "mag_side", unit: null, sources: ["T"], method: "derived", formula: "same side as T", fusion: "mag_side",
     compute: (m) => sideWord(m.T),
-    note: "Fusion mag_side: +1 right, -1 left; the shooting-hand side, away from the cheek. The harness boss goes on the other side." },
+    note: "CAD mag_side: +1 right, -1 left; the shooting-hand side, away from the cheek. The harness boss goes on the other side." },
   { param: "sling_type", unit: null, sources: ["rifle.sling_type"], method: "rifle", fusion: "sling_type",
     compute: (m, r) => r?.sling_type ?? null,
-    note: "Fusion sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet." },
+    note: "CAD sling_type: 1 Larsen, 2 Anschütz. Shapes the slot inside the hand stop for the sling's end tab and brass grommet." },
   { param: "standing_block_type", unit: null, sources: ["rifle.standing_block_type"], method: "rifle", fusion: "standing_block_type",
     compute: (m, r) => r?.standing_block_type ?? null,
     note: "CAD standing_block_type: 1 slab, 2 palm saddle (default when null). Picks the standing block below its fixed mount; the block prints as its own part and slides onto the grip guard's rail." },
@@ -183,8 +200,6 @@ export const CAD_PARAMETERS = [
     compute: (m) => m.J ?? null, note: "Hand width: the fore-end underside rises to the shallow hand zone this far behind the hand stop (belly_x1 = handstop_position - prone_hand_length)." },
   { param: "harness_front_position", unit: "mm", sources: ["AH"], method: "direct", fusion: "harness_front_position = m_AH",
     compute: (m) => m.AH ?? null, ibu: "marking_surface", note: "X of the harness T-slot boss (forward of the trigger is positive)." },
-  { param: "harness_rear_position", unit: "mm", sources: ["AI"], method: "derived", formula: "-AI", fusion: "harness_rear_position = -m_AI",
-    compute: (m) => (m.AI != null ? -m.AI : null), note: "X of the rear harness connector (behind the trigger, so negative)." },
   { param: "grip_circumference", unit: "mm", sources: ["M"], method: "derived", formula: "pi * M", fusion: "grip_circumference = PI * m_M",
     compute: (m) => (m.M ? round1(Math.PI * m.M) : null), note: "Grip girth on the grip guard part. Depth = 40 mm x girth / 125.7 mm, width = 36 mm x girth / 125.7 mm; the front stays put and the grip grows toward the palm. Grip length is fixed at 100 mm in CAD (not fitted, exempt from the IBU 140 mm depth)." },
   { param: "grip_swell", unit: "mm", sources: ["G"], method: "derived", formula: "G / 20", fusion: "grip_swell = m_G / 20",
@@ -201,7 +216,7 @@ export const MARKING = {
 function round1(x) { return Math.round(x * 10) / 10; }
 
 export const COORDINATE_FRAME = {
-  description: "Shooting frame used by the CAD model (print-design designs/biathlon-stock/fusion).",
+  description: "Shooting frame used by the CAD model (print-design designs/biathlon-stock/b123d).",
   x: "Forward along the bore, 0 at the trigger blade",
   y: "Up in the shooting position, 0 on the bore line",
   z: "Lateral, +Z is always the shooter's right",
