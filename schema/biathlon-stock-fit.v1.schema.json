@@ -806,7 +806,7 @@
         "AG": {
           "type": "object",
           "title": "AG · Trigger to hand-stop",
-          "description": "Trigger blade forward to the front face of the hand stop.",
+          "description": "Trigger blade forward to the rear face of the hand stop (the face your hand rests against).",
           "required": [
             "name",
             "group",
@@ -1536,7 +1536,7 @@
         "handstop_position": {
           "type": "object",
           "title": "handstop_position",
-          "description": "Trigger blade to the hand-stop face.",
+          "description": "Trigger blade to the hand stop's rear face.",
           "required": [
             "value",
             "unit",
