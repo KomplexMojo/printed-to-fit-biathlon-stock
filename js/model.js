@@ -14,7 +14,7 @@ export function emptyDraft() {
   };
 }
 
-// Check one numeric value against a definition with typical / limits.
+// Check one numeric value against a definition with typical / limits / builds.
 // Returns { level: "ok" | "warn" | "error", msg }.
 export function checkValue(def, value) {
   if (value === null || value === undefined || value === "") return { level: "empty" };
@@ -25,7 +25,10 @@ export function checkValue(def, value) {
   if (def.limits && (v < def.limits[0] || v > def.limits[1])) {
     const cm = def.unit === "mm" && v * 10 >= def.limits[0] && v * 10 <= def.limits[1];
     return { level: "error", msg: cm ? `This looks like centimetres. Please enter millimetres (${v * 10} mm?).`
-      : `That is outside what we can build for (${def.limits[0]}–${def.limits[1]}${unit}). Please re-measure.` };
+      : `That doesn't look right: we accept ${def.limits[0]}–${def.limits[1]}${unit}. Please re-measure.` };
+  }
+  if (def.builds && (v < def.builds[0] || v > def.builds[1])) {
+    return { level: "warn", msg: `The stock can be built for ${def.builds[0]}–${def.builds[1]}${unit} and yours is outside that. Check it; if it is right, talk to your stock maker.` };
   }
   if (def.typical && (v < def.typical[0] || v > def.typical[1])) {
     return { level: "warn", msg: `Unusual value; typical is ${def.typical[0]}–${def.typical[1]}${unit}. Please double-check.` };
@@ -84,7 +87,7 @@ export function report(draft) {
   for (const c of crossChecks(draft)) warnings.push({ where: "measure", key: c.ids[0], msg: c.msg });
   const w = Number(draft.rifle.weight_kg);
   if (draft.rifle.weight_kg !== undefined && draft.rifle.weight_kg !== "" && Number.isFinite(w) && w < 3.5)
-    warnings.push({ where: "rifle", key: "weight_kg", msg: "Rifle is under the IBU 3.5 kg minimum today. We will add ballast pockets." });
+    warnings.push({ where: "rifle", key: "weight_kg", msg: "Rifle is under the IBU 3.5 kg minimum today. Tell your stock maker: the finished rifle has to reach it." });
   return { errors, warnings, missing, ready: errors.length === 0 && !missing.some((x) => x.where !== "measure") };
 }
 
@@ -112,7 +115,7 @@ export function buildExport(draft, { now = new Date(), includePhotos = true } = 
       ...(m.derivedFrom ? { derived_from: m.derivedFrom } : {}),
       how_measured: m.how,
       ...(m.options ? { options: m.options } : { typical_range: m.typical, accepted_range: m.limits }),
-      ...(chk.level === "warn" ? { flag: "outside_typical_range" } : {}),
+      ...(chk.level === "warn" && (num[m.id] < m.typical[0] || num[m.id] > m.typical[1]) ? { flag: "outside_typical_range" } : {}),
       drives_design: !!m.drives,
       ...(m.drives ? { drives: m.drives } : {}),
     };
@@ -146,7 +149,7 @@ export function buildExport(draft, { now = new Date(), includePhotos = true } = 
       purpose: "Body, hand, head, position and rifle measurements for a made-to-measure 3D-printed biathlon stock. Feeds the parametric CAD model.",
       created_at: now.toISOString(),
       generator: { app: "biathlon-fit-pwa", version: APP_VERSION },
-      cad_target: { repository: "print-design", design: "designs/biathlon-stock/fusion", parameter_table: "stock_params.py REGISTRY + fusion_build_demo.py DEMO_PARAMS", loader: "fusion_load_params.py" },
+      cad_target: { repository: "print-design", design: "designs/biathlon-stock/b123d", parameter_table: "stock_params.py REGISTRY + design_params.py DEMO_PARAMS", loader: "builder_service.py" },
     },
     units: { length: "mm", angle: "deg", mass: "kg", side: "L | R (shooter's left / right)" },
     coordinate_frame: COORDINATE_FRAME,
