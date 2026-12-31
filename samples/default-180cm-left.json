@@ -14,9 +14,9 @@
     },
     "cad_target": {
       "repository": "print-design",
-      "design": "designs/biathlon-stock/fusion",
-      "parameter_table": "stock_params.py REGISTRY + fusion_build_demo.py DEMO_PARAMS",
-      "loader": "fusion_load_params.py"
+      "design": "designs/biathlon-stock/b123d",
+      "parameter_table": "stock_params.py REGISTRY + design_params.py DEMO_PARAMS",
+      "loader": "builder_service.py"
     }
   },
   "units": {
@@ -26,7 +26,7 @@
     "side": "L | R (shooter's left / right)"
   },
   "coordinate_frame": {
-    "description": "Shooting frame used by the CAD model (print-design designs/biathlon-stock/fusion).",
+    "description": "Shooting frame used by the CAD model (print-design designs/biathlon-stock/b123d).",
     "x": "Forward along the bore, 0 at the trigger blade",
     "y": "Up in the shooting position, 0 on the bore line",
     "z": "Lateral, +Z is always the shooter's right"
@@ -256,7 +256,7 @@
       "sources": [
         "T"
       ],
-      "note": "Fusion face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature.",
+      "note": "CAD face_side: +1 left-handed, -1 right-handed. Flips the cheek, grip and every face-side feature.",
       "fusion": "face_side"
     },
     "bolt_side": {
@@ -432,7 +432,7 @@
       "limit_kg": {
         "min": 3.5
       },
-      "text": "Rifle at least 3.5 kg without magazines and ammunition (ballast pockets if short).",
+      "text": "Rifle at least 3.5 kg without magazines and ammunition.",
       "affected_parameters": []
     },
     {

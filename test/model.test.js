@@ -23,7 +23,7 @@ function sample() {
 }
 
 test("range checks: ok, warning, error, cm hint", () => {
-  assert.equal(checkValue(BY_ID.AA, "335").level, "ok");
+  assert.equal(checkValue(BY_ID.AA, "359").level, "ok");
   assert.equal(checkValue(BY_ID.AA, "400").level, "warn");
   assert.equal(checkValue(BY_ID.AA, "abc").level, "error");
   const cm = checkValue(BY_ID.AA, "35");

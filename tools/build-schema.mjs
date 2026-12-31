@@ -46,7 +46,7 @@ const schema = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
   $id: SCHEMA_URL,
   title: "Biathlon stock fit record",
-  description: "Client measurements for a made-to-measure 3D-printed biathlon stock, exported by the fitting app. Lengths in mm, angles in degrees, mass in kg. Measurement keys are the original form ids; `letter` is the letter shown to the client (A to J, no I). cad_parameters keys match the print-design Fusion model (designs/biathlon-stock/fusion, stock_params.py / DEMO_PARAMS); only athlete-fitted parameters are listed. measurements[*].drives_design marks the letters that shape the stock.",
+  description: "Client measurements for a made-to-measure 3D-printed biathlon stock, exported by the fitting app. Lengths in mm, angles in degrees, mass in kg. Measurement keys are the original form ids; `letter` is the letter shown to the client (A to J, no I). cad_parameters keys match the print-design CAD model (designs/biathlon-stock/b123d, stock_params.py / design_params.py); only athlete-fitted parameters are listed. measurements[*].drives_design marks the letters that shape the stock.",
   type: "object",
   required: ["schema", "document", "units", "coordinate_frame", "client", "athlete", "measurements", "rifle", "cad_parameters", "validation", "sign_off"],
   properties: {
@@ -66,7 +66,7 @@ const schema = {
         shooting_hand: { enum: ["L", "R", null], description: "Measurement T" },
         aiming_eye: { enum: ["L", "R", null], description: "Measurement S" },
         cross_dominant: { type: ["boolean", "null"] },
-        stock_handedness: { enum: ["left", "right", null], description: "Drives Fusion face_side" },
+        stock_handedness: { enum: ["left", "right", null], description: "Drives CAD face_side" },
       },
     },
     marking: {
@@ -97,7 +97,7 @@ const schema = {
           method: { const: p.method },
           sources: { type: "array", items: { type: "string" } },
           formula: { type: "string" }, note: { type: "string" }, ibu_constraint: { type: "string" },
-          fusion: { type: "string", description: "Fusion user parameter it feeds" },
+          fusion: { type: "string", description: "CAD parameter it feeds" },
         },
       }])),
     },

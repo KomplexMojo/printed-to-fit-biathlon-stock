@@ -7,6 +7,8 @@
 // Range semantics:
 //   typical: [lo, hi]  outside -> warning ("check this one"), export still allowed
 //   limits:  [lo, hi]  outside -> error (almost certainly a typo or wrong unit)
+//   builds:  [lo, hi]  outside -> warning: the stock design can't be built to this value, export still allowed.
+//                      Copied from print-design#102 (main at 9f350fa); update if the design's range changes.
 
 export const SCHEMA_ID = "biathlon-stock-fit";
 export const SCHEMA_VERSION = "1.5.0";
@@ -28,7 +30,7 @@ export const MEASUREMENTS = [
     how: "Wrist crease to the base of the middle finger.",
     more: "Palm facing you, fingers together and relaxed. Measure from the main crease at the wrist to the crease where the middle finger joins the palm. The swell on the back of the grip is one twentieth of this.",
     stock: "stock-palm.png", stockCap: "Palm swell on the back of the grip" },
-  { id: "J", letter: "C", name: "Hand breadth", drives: "Sets where the fore-end rises behind the hand stop.", group: "hand", unit: "mm", typical: [70, 100], limits: [50, 130],
+  { id: "J", letter: "C", name: "Hand breadth", drives: "Sets where the fore-end rises behind the hand stop.", group: "hand", unit: "mm", typical: [70, 100], limits: [50, 130], builds: [55, 85],
     how: "Across the knuckles, fingers together.",
     more: "Index-finger knuckle to little-finger knuckle, fingers together, with a caliper or a ruler laid across the back of the hand. In prone your support hand sits this far behind the hand stop; the fore-end stays shallow over that length, then rises toward the action.",
     stock: "stock-handrise.png", stockCap: "Shallow fore-end behind the hand stop" },
@@ -40,15 +42,15 @@ export const MEASUREMENTS = [
     how: "Cheek contact point up to the centre of the aiming pupil.",
     more: "Settle into your shooting position on your current rifle. A helper photographs your face from the front with a ruler held upright at your cheek. Measure from where your cheek touches the stock up to the centre of the pupil of your aiming eye. The cheek piece is set so your eye lines up with the sights.",
     stock: "stock-cheek.png", stockCap: "Cheek piece (comb)" },
-  { id: "AA", letter: "F", name: "Current length of pull", drives: "Sets the length of the stock.", group: "rifle", unit: "mm", typical: [290, 380], limits: [220, 450],
+  { id: "AA", letter: "F", name: "Current length of pull", drives: "Sets the length of the stock.", group: "rifle", unit: "mm", typical: [290, 380], limits: [220, 450], builds: [349, 369],
     how: "Trigger blade to the centre of the butt plate.",
     more: "Measure your current rifle, set up as you shoot it, straight along the bore line from the front of the trigger blade to the centre of the butt plate face. One value is used for prone and standing.",
     stock: "stock-lop.png", stockCap: "Butt position" },
-  { id: "AG", letter: "G", name: "Trigger to hand-stop", drives: "Sets where the hand stop sits.", group: "rifle", unit: "mm", typical: [300, 480], limits: [200, 600],
+  { id: "AG", letter: "G", name: "Trigger to hand-stop", drives: "Sets where the hand stop sits.", group: "rifle", unit: "mm", typical: [300, 480], limits: [200, 600], builds: [345, 363],
     how: "Trigger blade forward to the rear face of the hand stop (the face your hand rests against).",
     more: "Measure on your current rifle with the hand stop where you like it for prone. Stop at its rear face, the trigger side, not the muzzle side. The new hand stop has no rail: it sits at this distance.",
     stock: "stock-handstop.png", stockCap: "Hand stop" },
-  { id: "AH", letter: "H", name: "Trigger to front harness", drives: "Sets where the harness anchor sits.", group: "rifle", unit: "mm", typical: [300, 560], limits: [150, 700],
+  { id: "AH", letter: "H", name: "Trigger to front harness", drives: "Sets where the harness anchor sits.", group: "rifle", unit: "mm", typical: [300, 560], limits: [150, 700], builds: [387, 411],
     how: "Trigger blade forward to the front harness connector.",
     more: "Measure on your current rifle to where your harness clips on. The new stock has a fixed T-slot anchor at this distance on your face side, with no rail.",
     stock: "stock-harness.png", stockCap: "Harness anchor" },
@@ -92,7 +94,7 @@ export const RIFLE_FIELDS = [
   { key: "standing_block_type", label: "Standing block", type: "choice", options: [["palm_saddle", "Palm saddle"], ["slab", "Slab"]],
     hint: "The block under the action that rests on your palm when standing. Palm saddle: deeper, wider at the bottom with a shallow dish for the palm (our default). Slab: a narrow, flat block like the factory stock." },
   { key: "butt_type", label: "Butt", type: "choice", options: [["fork", "Swept fork"], ["skeleton", "Skeleton"]],
-    hint: "The rear of the stock behind your cheek. Swept fork: a solid core that opens into a fork with one teardrop window (our default). Skeleton: one thickness opened by two windows." },
+    hint: "The rear of the stock behind your cheek. Swept fork: a solid core that opens into a fork (our default). Skeleton: one thickness opened by two windows." },
   { key: "weight_kg", label: "Rifle weight today", type: "number", unit: "kg", typical: [2.8, 5.2], limits: [2, 7], step: 0.01,
     hint: "Ready to shoot, without magazines." },
 ];
@@ -153,7 +155,7 @@ export const IBU_CONSTRAINTS = [
   { id: "no_folding", rule: "IBU MC 3.1.6.4 c", text: "No folding stock; joints tool-only and rigid.", affected_parameters: [] },
   { id: "trigger_guard", rule: "IBU MC 3.1.6.4 g", text: "Trigger guard closed and rigid.", affected_parameters: ["guard_bottom"] },
   { id: "min_weight", rule: "IBU MC 3.1.6.4 i", limit_kg: { min: 3.5 },
-    text: "Rifle at least 3.5 kg without magazines and ammunition (ballast pockets if short)." , affected_parameters: [] },
+    text: "Rifle at least 3.5 kg without magazines and ammunition." , affected_parameters: [] },
   { id: "marking_surface", rule: "IBU MC 3.1.6.4 l", limit_mm: { min_height: 40, start_from_trigger: 150 },
     text: "Flat marking surface at least 40 mm high on both sides, starting 150 mm in front of the trigger; no joint or bolt heads in it.",
     affected_parameters: ["handstop_position", "harness_front_position", "front_split"] },

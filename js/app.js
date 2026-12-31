@@ -164,7 +164,8 @@ function openHelp(id) {
   $("#info-body").innerHTML = `<p>${esc(m.more)}</p>
     ${m.drives ? `<p class="drives"><span class="drives-tag">Shapes your stock</span> ${esc(m.drives)}</p>` : ""}
     ${m.stock ? `<figure class="info-fig"><img src="img/stock/${m.stock}" alt="${esc(m.stockCap ?? "")}"><figcaption>${esc(m.stockCap ?? "")} in orange.</figcaption></figure>` : ""}
-    ${m.typical ? `<p class="typ">Typical ${m.typical[0]}–${m.typical[1]} ${u}.</p>` : ""}`;
+    ${m.typical ? `<p class="typ">Typical ${m.typical[0]}–${m.typical[1]} ${u}.</p>` : ""}
+    ${m.builds ? `<p class="typ">The stock can be built for ${m.builds[0]}–${m.builds[1]} ${u}.</p>` : ""}`;
   $("#info").showModal();
 }
 

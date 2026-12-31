@@ -178,6 +178,7 @@ input:disabled { background: #f1f5f9; color: var(--muted); }
 .issues h3 { margin-bottom: 6px; }
 .issues ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
 .issues li + li { margin-top: 3px; }
+.issues li .link { vertical-align: top; }
 .issues.err { background: var(--err-soft); border-color: #fecaca; } .issues.err h3, .issues.err .link { color: var(--err); }
 .issues.warn { background: var(--warn-soft); border-color: #fde68a; } .issues.warn h3, .issues.warn .link { color: var(--warn); }
 .issues.info { background: #f8fafc; border-color: var(--line); } .issues.info .link { color: var(--ink-2); }
