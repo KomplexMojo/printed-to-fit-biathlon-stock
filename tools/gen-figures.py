@@ -42,6 +42,10 @@ NEW = {"T":"A","G":"B","J":"C","M":"D","P":"E","AA":"F","AG":"G","AH":"H","AI":"
 AI_CUT = [r'<line x1="235\.9" y1="241\.2" x2="235\.9" y2="297\.0"[^>]*/>', r'<line x1="235\.9" y1="291\.0" x2="395\.0" y2="291\.0"[^>]*/>',
           r'<circle cx="315\.4" cy="291\.0"[^>]*/>', r'<text x="315\.4" y="295\.4"[^>]*>J</text>',
           r'<text x="247\.9" y="234\.3"[^>]*>rear harness</text>', r'<text x="247\.9" y="246\.3"[^>]*>connector</text>']
+# G stops at the hand stop's rear (trigger-side) face, where the stock puts it, not the muzzle side.
+AG_REAR = [('x1="643.6" y1="241.2" x2="643.6"', 'x1="630.3" y1="241.2" x2="630.3"'), ('x2="643.6" y2="291.0"', 'x2="630.3" y2="291.0"'),
+           ('cx="519.3" cy="291.0"', 'cx="512.7" cy="291.0"'), ('x="519.3" y="295.4"', 'x="512.7" y="295.4"'),
+           ('>hand-stop</text>', '>hand-stop rear face</text>')]
 src = src.replace('def badge(x, y, label, r=None):\n', 'def badge(x, y, label, r=None):\n    label = NEW.get(label, label)\n', 1)
 g = {"NEW": NEW, "__name__": "gen"}
 sys.argv = ['x', '/dev/null']
@@ -55,5 +59,8 @@ for name, fn, vb in (("fig3-hand", "fig3", (20, 0, 290, 525)), ("fig4-head", "fi
         for q in AI_CUT:
             s, k = re.subn(q, '', s)
             assert k == 1, q
+        for a, b in AG_REAR:
+            assert s.count(a) == 1, a
+            s = s.replace(a, b)
     open(f'/tmp/figs/{name}.svg', 'w').write(s)
     print(name, sorted(set(re.findall(r'font-weight="700" fill="#fff">([A-Z]{1,2})<', s))))

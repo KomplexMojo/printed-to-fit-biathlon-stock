@@ -191,7 +191,7 @@
       "unit": "mm",
       "value": 354,
       "status": "measured",
-      "how_measured": "Trigger blade forward to the front face of the hand-stop.",
+      "how_measured": "Trigger blade forward to the rear face of the hand stop (the face your hand rests against).",
       "typical_range": [
         300,
         480
@@ -339,7 +339,7 @@
         "AG"
       ],
       "ibu_constraint": "marking_surface",
-      "note": "Trigger blade to the hand-stop face.",
+      "note": "Trigger blade to the hand stop's rear face.",
       "fusion": "handstop_position = m_AG"
     },
     "prone_hand_length": {
