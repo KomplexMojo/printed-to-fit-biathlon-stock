@@ -7,6 +7,9 @@
 #   PUBLIC_URL=https://my-box.my-tailnet.ts.net:8443/
 #   HTTPS_PORT=8443
 #
+# HTTPS_PORT is where to start looking: if another app has that port, the next open one is used.
+# Once the site has a port it keeps it, because the port is part of its address.
+#
 # What it does: runs the tests, builds a copy with a content-hashed sw.js, rsyncs it to
 # ~/$REMOTE_DIR/releases/<stamp> on the host, swaps the `current` symlink and checks it is served.
 set -euo pipefail
@@ -41,13 +44,24 @@ ssh "$HOST" "cd ~/$REMOTE_DIR && chmod -R a+rX $RELEASE && ln -sfn $RELEASE curr
   && ls -1dt releases/* | tail -n +6 | xargs -r rm -rf"
 
 # Own HTTPS port = own browser origin, so no other app's service worker on that host can capture it.
-echo "==> tailscale serve :$HTTPS_PORT"
-ssh "$HOST" "tailscale serve status --json | grep -q ':$HTTPS_PORT\"' || tailscale serve --bg --https=$HTTPS_PORT --set-path / \$HOME/$REMOTE_DIR/current"
+echo "==> port"
+FOLDER="$(ssh "$HOST" 'printf %s "$HOME"')/$REMOTE_DIR/current"
+STATUS="$(ssh "$HOST" "tailscale serve status --json")"
+LISTENING="$(ssh "$HOST" "ss -Hltn" | awk '{ sub(/.*:/, "", $4); print $4 }' | sort -un | paste -sd, -)"
+PICK="$(node tools/serve-port.mjs "$FOLDER" "$HTTPS_PORT" "$LISTENING" <<<"$STATUS")"
+PORT="${PICK#* }"
+if [[ "$PICK" == new* ]]; then
+  ssh "$HOST" "tailscale serve --bg --https=$PORT --set-path / \$HOME/$REMOTE_DIR/current"
+fi
+# The address with the port the site really has.
+SITE_URL="$(node -e 'const u = new URL(process.argv[1]); u.port = process.argv[2]; console.log(u.href.replace(/\/?$/, "/"))' "$PUBLIC_URL" "$PORT")"
+echo "    $PICK"
+[[ "$PORT" == "$HTTPS_PORT" ]] || echo "    port $HTTPS_PORT is not this site's: it is on $PORT. Set HTTPS_PORT and PUBLIC_URL in deploy.env to match."
 
 echo "==> check"
 # Checked from this machine: the box cannot reach its own Tailscale HTTPS name.
-code="$(curl -s -o /dev/null -w '%{http_code}' "${PUBLIC_URL}sw.js")"
-served="$(curl -s "${PUBLIC_URL}sw.js" | grep -o 'const BUILD = "[a-z0-9]*"' || true)"
+code="$(curl -s -o /dev/null -w '%{http_code}' "${SITE_URL}sw.js")"
+served="$(curl -s "${SITE_URL}sw.js" | grep -o 'const BUILD = "[a-z0-9]*"' || true)"
 echo "    sw.js HTTP $code, $served"
 [[ "$code" == 200 && "$served" == *"$HASH"* ]] || { echo "deploy check failed" >&2; exit 1; }
-echo "Deployed $HASH to $PUBLIC_URL"
+echo "Deployed $HASH to $SITE_URL"

@@ -72,7 +72,7 @@ The app is fully static. Nothing a person enters leaves their device until they 
 the fitting file and send it themselves.
 
 `./deploy.sh` is an optional private copy on your own server (settings in a gitignored
-`deploy.env`, see the script header).
+`deploy.env`, see the script header). If another app has its port, it takes the next open one.
 
 ## Default test record
 
